@@ -1,0 +1,25 @@
+# --- Data ---
+data/raw/*
+data/processed/*
+data/embeddings/*
+
+# But keep placeholder files or readme if you have them
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/embeddings/.gitkeep
+
+# --- Notebooks checkpoints ---
+**/.ipynb_checkpoints
+
+# --- Environment and credentials ---
+.env
+*.env
+*.log
+
+# --- OS / editor files ---
+.DS_Store
+Thumbs.db
+
+# --- Python cache ---
+__pycache__/
+*.py[cod]
