@@ -1,6 +1,12 @@
-# Preprocess yelp data and upload to huggingface datasets hub
+# Preprocess yelp data and save to parquet files
+
 from datasets import load_dataset, Dataset
 from huggingface_hub import login
+import pyarrow.parquet as pq
+from pathlib import Path
+import pyarrow as pa
+import pandas as pd
+import gc
 import os
 
 # set up hugging face authentication
@@ -24,11 +30,15 @@ data = {
 dataset = load_dataset("json", data_files=data, streaming=True)
 
 
-def preprocessing():
-    # filter businesses
+def filter_and_save_restaurants(output_dir="data/processed/restaurants.parquet"):
+    """
+    Filter and save restaurant data from the business dataset.
+    Extract restaurant IDs.
+    """
     business_df = dataset["business"]
 
     restaurant_df = []
+    restaurant_ids = set()
 
     for example in business_df:
         categories = example.get("categories")
@@ -36,25 +46,52 @@ def preprocessing():
             continue
         if "Restaurants" in categories:
             restaurant_df.append(example)
+            restaurant_ids.add(example["business_id"])
 
-    print(f"Filtered restaurants: {len(restaurant_df)}")
+    print("Filtered restaurants...")
 
-    # filter users
+    pd.DataFrame(restaurant_df).to_parquet(output_dir, index=False)
+    print(f"Saved restaurants to {output_dir}...")
+
+    del business_df
+    del restaurant_df
+    del categories
+    gc.collect()
+
+    print("Extracted restaurant IDs...")
+
+    return restaurant_ids
+
+
+def filter_users():
+    """
+    Filter user data from the user dataset.
+    Extract user IDs with at least 10 reviews.
+    """
     user_df = dataset["user"]
 
-    user_filtered_df = []
+    user_ids = set()
 
     for example in user_df:
         if example["review_count"] >= 10:
-            user_filtered_df.append(example)
+            user_ids.add(example["user_id"])
 
-    print(f"Filtered users: {len(user_filtered_df)}")
+    print("Extracted user IDs...")
+
+    del user_df
+    gc.collect()
+
+    return user_ids
+
+
+def filter_and_save_reviews(restaurant_ids, user_ids):
+    """
+    Filter and save review data from the review dataset.
+    Return filtered reviews.
+    """
 
     # filter reviews
     review_df = dataset["review"]
-
-    valid_user_ids = {user["user_id"] for user in user_filtered_df}
-    valid_business_ids = {business["business_id"] for business in restaurant_df}
 
     review_filtered_df = []
 
@@ -64,17 +101,17 @@ def preprocessing():
     for review in review_df:
         review_count += 1
 
-        if (
-            review["user_id"] in valid_user_ids
-            and review["business_id"] in valid_business_ids
-        ):
+        if review["user_id"] in user_ids and review["business_id"] in restaurant_ids:
             review_filtered_df.append(review)
             matched_count += 1
 
-        if review_count % 100000 == 0:
+        if review_count % 500000 == 0:
             print(
                 f"Processed {review_count:,} reviews, matched {matched_count:,} reviews"
             )
+
+    del review_df
+    gc.collect()
 
     # filter tips
     tip_df = dataset["tip"]
@@ -87,15 +124,15 @@ def preprocessing():
     for tip in tip_df:
         tip_count += 1
 
-        if (
-            tip["user_id"] in valid_user_ids
-            and tip["business_id"] in valid_business_ids
-        ):
+        if tip["user_id"] in user_ids and tip["business_id"] in restaurant_ids:
             filtered_tips.append(tip)
             tip_matched_count += 1
 
         if tip_count % 100000 == 0:
             print(f"Processed {tip_count:,} tips, matched {tip_matched_count:,} tips")
+
+    del tip_df
+    gc.collect()
 
     # add tips as metadata
     tip_dict = {}
@@ -116,51 +153,55 @@ def preprocessing():
 
     filtered_reviews = merged_reviews
 
-    print(f"\nMerge complete:")
-    print(f"Total merged reviews: {len(filtered_reviews):,}")
-    print(
-        f"Reviews with tips: {sum(1 for r in filtered_reviews if r['text_tip'] is not None):,}"
-    )
+    del review_filtered_df
+    del filtered_tips
+    del tip_dict
+    del merged_reviews
+    gc.collect()
 
-    # Process and upload businesses first (usually smaller)
-    print("\nUploading businesses...")
-    business_dataset = Dataset.from_list(restaurant_df)
-    business_dataset.push_to_hub(
-        repo_name, private=False, token=hf_token, split="restaurants"
-    )
-    print(f"Uploaded {len(restaurant_df):,} restaurants")
+    print("Tips added to reviews as metadata...")
+    return filtered_reviews
 
-    # Process and upload reviews in batches
-    batch_size = 100000  # Adjust this based on your memory constraints
-    total_reviews = len(filtered_reviews)
 
-    for i in range(0, total_reviews, batch_size):
-        batch = filtered_reviews[i : min(i + batch_size, total_reviews)]
-        print(
-            f"\nProcessing review batch {i//batch_size + 1}/{(total_reviews + batch_size - 1)//batch_size}"
-        )
+def save_reviews(
+    filtered_reviews, output_path="data/processed/reviews.parquet", chunk_size=100_000
+):
+    """
+    Save filtered reviews to Parquet in chunks to avoid high memory use.
+    """
+    output_path = Path(output_path)
 
-        # Create dataset from batch
-        review_batch_dataset = Dataset.from_list(batch)
+    writer = None
+    total = len(filtered_reviews)
+    num_chunks = (total + chunk_size - 1) // chunk_size
 
-        # For first batch, create the dataset; for subsequent batches, append
-        if i == 0:
-            review_batch_dataset.push_to_hub(
-                repo_name, split="reviews", private=False, token=hf_token
-            )
-        else:
-            review_batch_dataset.push_to_hub(
-                repo_name,
-                private=False,
-                token=hf_token,
-                split="reviews",
-            )
+    print(f"Saving {total:,} reviews to {output_path} in {num_chunks} chunks...")
 
-        print(
-            f"Uploaded reviews {i:,} to {min(i + batch_size, total_reviews):,} of {total_reviews:,}"
-        )
+    for i in range(0, total, chunk_size):
+        chunk = filtered_reviews[i : i + chunk_size]
+        df_chunk = pd.DataFrame(chunk)
+
+        table = pa.Table.from_pandas(df_chunk)
+        if writer is None:
+            writer = pq.ParquetWriter(output_path, table.schema)
+        writer.write_table(table)
+
+        del df_chunk
+        del chunk
+        gc.collect()
+
+        print(f"Saved chunk {i//chunk_size + 1}/{num_chunks}")
+
+    if writer is not None:
+        writer.close()
+
+    print(f"Saved all reviews to {output_path}...")
 
 
 if __name__ == "__main__":
-    processed_datasets = preprocessing()
-    print("\nPreprocessing and upload complete.")
+    restaurant_ids = filter_and_save_restaurants()
+    user_ids = filter_users()
+    filtered_reviews = filter_and_save_reviews(restaurant_ids, user_ids)
+    save_reviews(filtered_reviews)
+
+    print("Preprocessing and upload complete.")
