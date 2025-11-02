@@ -23,3 +23,6 @@ Thumbs.db
 # --- Python cache ---
 __pycache__/
 *.py[cod]
+
+# Ignore DrawIO backups
+*.drawio.bkp
