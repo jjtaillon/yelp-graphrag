@@ -77,5 +77,14 @@ cd yelp-graphrag
 sudo docker compose down
 ```
 
-
+Sample Cypher query for testing data sharing
+```
+CREATE (a:Person {name:'Suryansh'})
+CREATE (b:Person {name:'Aires'})
+CREATE (c:Person {name:'Karish'})
+CREATE (d:Person {name:'Jeffrey'})
+CREATE (a)-[:IS_TEAMMATE]->(b)
+CREATE (a)-[:IS_TEAMMATE]->(c)
+CREATE (a)-[:IS_TEAMMATE]->(d);
+```
 
