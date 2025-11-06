@@ -8,8 +8,17 @@ services:
       - "7687:7687"   # Bolt (Driver)
     environment:
       - NEO4J_AUTH=neo4j/graphrag   # username: neo4j, password: graphrag
+      - NEO4J_PLUGINS=["apoc"]
       - NEO4J_ACCEPT_LICENSE_AGREEMENT=yes
     volumes:
       - ./neo4j-yelp/data:/data
       - ./neo4j-yelp/import:/import
       - ./neo4j-yelp/plugins:/plugins
+    # entrypoint: >
+    #   bash -c '
+    #     if [ ! -d "/data/databases/neo4j" ]; then
+    #       echo "No database found, loading from dump...";
+    #       bin/neo4j-admin database load neo4j --from-path=/import/neo4j.dump --overwrite-destination=true;
+    #     fi;
+    #     exec /startup/docker-entrypoint.sh neo4j
+    #   '
