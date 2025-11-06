@@ -1,0 +1,214 @@
+[
+  {
+    "id": 1,
+    "question": "What are the best Mexican restaurants in Tampa, Florida?",
+    "answer": "Xtreme Tacos - Seminole Heights is the highest rated Mexican resturant in Tampa Florida with 5 stars and 145 reviews",
+    "type": "lookup",
+    "expected_entities": ["Xtreme Tacos", "Mexican", "Tampa"]
+  },
+  {
+    "id": 2,
+    "question": "Which sushi restaurants in Los Angeles have the highest average ratings?",
+    "answer": ["Sugarfish by Sushi Nozawa", "Sushi Gen", "Sasabune"],
+    "type": "lookup",
+    "expected_entities": ["Los Angeles", "Sushi", "Restaurant"]
+  },
+  {
+    "id": 3,
+    "question": "Find the top 3 pizza places in Chicago based on customer reviews.",
+    "answer": ["Giordano’s", "Lou Malnati’s Pizzeria", "Pequod’s Pizza"],
+    "type": "aggregation",
+    "expected_entities": ["Chicago", "Pizza", "Restaurant"]
+  },
+  {
+    "id": 4,
+    "question": "What are the best brunch spots in Austin, Texas?",
+    "answer": ["Bouldin Creek Café", "Elizabeth Street Café", "Kerbey Lane Cafe"],
+    "type": "lookup",
+    "expected_entities": ["Austin", "Brunch", "Restaurant"]
+  },
+  {
+    "id": 5,
+    "question": "Which barbecue restaurants in Dallas have more than 500 reviews?",
+    "answer": ["Pecan Lodge", "Lockhart Smokehouse"],
+    "type": "reasoning",
+    "expected_entities": ["Dallas", "Barbecue", "Restaurant"]
+  },
+  {
+    "id": 6,
+    "question": "Where can I find the best Italian restaurants in New York City?",
+    "answer": ["Carbone", "L’Artusi", "Via Carota"],
+    "type": "lookup",
+    "expected_entities": ["New York City", "Italian", "Restaurant"]
+  },
+  {
+    "id": 7,
+    "question": "Which cities in California have the most highly-rated vegan restaurants?",
+    "answer": ["Los Angeles", "San Francisco", "San Diego"],
+    "type": "aggregation",
+    "expected_entities": ["California", "Vegan", "City"]
+  },
+  {
+    "id": 8,
+    "question": "What are the best coffee shops in Portland, Oregon?",
+    "answer": ["Stumptown Coffee Roasters", "Coava Coffee", "Heart Coffee Roasters"],
+    "type": "lookup",
+    "expected_entities": ["Portland", "Coffee", "Shop"]
+  },
+  {
+    "id": 9,
+    "question": "Which Mexican restaurants in Phoenix are open late?",
+    "answer": ["Taco Guild", "Barrio Café"],
+    "type": "reasoning",
+    "expected_entities": ["Phoenix", "Mexican", "Restaurant"]
+  },
+  {
+    "id": 10,
+    "question": "List the best seafood restaurants in Seattle.",
+    "answer": ["Elliott’s Oyster House", "The Crab Pot", "RockCreek Seafood & Spirits"],
+    "type": "lookup",
+    "expected_entities": ["Seattle", "Seafood", "Restaurant"]
+  },
+
+
+  {
+    "id": 11,
+    "question": "Which Chinese restaurants in San Francisco have Michelin stars?",
+    "answer": ["Mister Jiu’s", "Eight Tables by George Chen"],
+    "type": "reasoning",
+    "expected_entities": ["San Francisco", "Chinese", "Restaurant"]
+  },
+  {
+    "id": 12,
+    "question": "What are the best dessert shops in Las Vegas?",
+    "answer": ["Milk Bar Las Vegas", "Carlo’s Bakery", "Jean Philippe Patisserie"],
+    "type": "lookup",
+    "expected_entities": ["Las Vegas", "Dessert", "Shop"]
+  },
+  {
+    "id": 13,
+    "question": "Which city has more top-rated breweries: Denver or Portland?",
+    "answer": "Portland",
+    "type": "comparison",
+    "expected_entities": ["Denver", "Portland", "Brewery"]
+  },
+  {
+    "id": 14,
+    "question": "Find the top-rated burger places in Miami.",
+    "answer": ["Kush", "LoKal", "BurgerFi"],
+    "type": "lookup",
+    "expected_entities": ["Miami", "Burger", "Restaurant"]
+  },
+  {
+    "id": 15,
+    "question": "Which restaurants in Nashville serve both barbecue and live music?",
+    "answer": ["Jack’s Bar-B-Que", "Peg Leg Porker"],
+    "type": "reasoning",
+    "expected_entities": ["Nashville", "Barbecue", "Live Music", "Restaurant"]
+  },
+  {
+    "id": 16,
+    "question": "What are the top ramen places in San Diego?",
+    "answer": ["Tajima Ramen", "Menya Ultra", "Underbelly"],
+    "type": "lookup",
+    "expected_entities": ["San Diego", "Ramen", "Restaurant"]
+  },
+  {
+    "id": 17,
+    "question": "Which neighborhoods in New York have the most popular Mexican restaurants?",
+    "answer": ["East Village", "Williamsburg", "Harlem"],
+    "type": "aggregation",
+    "expected_entities": ["New York City", "Mexican", "Neighborhood"]
+  },
+  {
+    "id": 18,
+    "question": "What are the best bakeries in Boston?",
+    "answer": ["Flour Bakery + Café", "Mike’s Pastry", "Modern Pastry"],
+    "type": "lookup",
+    "expected_entities": ["Boston", "Bakery"]
+  },
+  {
+    "id": 19,
+    "question": "Find the highest-rated Indian restaurants in Seattle with over 200 reviews.",
+    "answer": ["Nirmal’s", "Taste of India"],
+    "type": "reasoning",
+    "expected_entities": ["Seattle", "Indian", "Restaurant"]
+  },
+  {
+    "id": 20,
+    "question": "Which restaurants in Chicago serve deep-dish pizza and have at least 4.5 stars?",
+    "answer": ["Lou Malnati’s Pizzeria", "Giordano’s"],
+    "type": "reasoning",
+    "expected_entities": ["Chicago", "Pizza", "Restaurant"]
+  },
+  {
+    "id": 21,
+    "question": "Where can I find the best vegan bakeries in Los Angeles?",
+    "answer": ["Just What I Kneaded", "Erin McKenna’s Bakery LA"],
+    "type": "lookup",
+    "expected_entities": ["Los Angeles", "Vegan", "Bakery"]
+  },
+  {
+    "id": 22,
+    "question": "Which state has the most highly-rated barbecue restaurants overall?",
+    "answer": "Texas",
+    "type": "aggregation",
+    "expected_entities": ["State", "Barbecue", "Restaurant"]
+  },
+  {
+    "id": 23,
+    "question": "List the best breakfast spots in Denver.",
+    "answer": ["Snooze, an A.M. Eatery", "Denver Biscuit Company", "Jelly Café"],
+    "type": "lookup",
+    "expected_entities": ["Denver", "Breakfast", "Restaurant"]
+  },
+  {
+    "id": 24,
+    "question": "Which restaurants in San Francisco have both vegan and gluten-free options?",
+    "answer": ["Shizen Vegan Sushi Bar & Izakaya", "Gracias Madre"],
+    "type": "reasoning",
+    "expected_entities": ["San Francisco", "Vegan", "Gluten-Free", "Restaurant"]
+  },
+  {
+    "id": 25,
+    "question": "Find the most popular steakhouses in Las Vegas.",
+    "answer": ["SW Steakhouse", "Bazaar Meat by José Andrés"],
+    "type": "lookup",
+    "expected_entities": ["Las Vegas", "Steakhouse"]
+  },
+  {
+    "id": 26,
+    "question": "Which restaurants in Austin serve tacos and have live music?",
+    "answer": ["Torchy’s Tacos", "Guero’s Taco Bar"],
+    "type": "reasoning",
+    "expected_entities": ["Austin", "Tacos", "Live Music", "Restaurant"]
+  },
+  {
+    "id": 27,
+    "question": "What are the best seafood restaurants in Miami with ocean views?",
+    "answer": ["Joe’s Stone Crab", "Smith & Wollensky Miami Beach"],
+    "type": "reasoning",
+    "expected_entities": ["Miami", "Seafood", "Ocean View", "Restaurant"]
+  },
+  {
+    "id": 28,
+    "question": "Which breweries in Portland also serve food?",
+    "answer": ["Deschutes Brewery Portland Public House", "Breakside Brewery"],
+    "type": "reasoning",
+    "expected_entities": ["Portland", "Brewery", "Food"]
+  },
+  {
+    "id": 29,
+    "question": "Which restaurants in Houston are most popular for Tex-Mex cuisine?",
+    "answer": ["El Tiempo Cantina", "Ninfa’s on Navigation"],
+    "type": "lookup",
+    "expected_entities": ["Houston", "Tex-Mex", "Restaurant"]
+  },
+  {
+    "id": 30,
+    "question": "Find the best dessert spots in Chicago with at least 4-star ratings.",
+    "answer": ["Mindy’s Bakery", "Firecakes Donuts"],
+    "type": "reasoning",
+    "expected_entities": ["Chicago", "Dessert", "Restaurant"]
+  }
+]
