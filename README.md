@@ -58,7 +58,7 @@ To install and run Neo4j, you will need the following:
 cd yelp-graphrag
 
 # Pull Image and create container
-sudo docker compose up -d
+docker compose up -d
 
 # Then navigate to http://localhost:7474/ on your browser
 # Enter "neo4j" as user and "graphrag" as password
@@ -74,7 +74,7 @@ MATCH (n) RETURN n;
 cd yelp-graphrag
 
 # Stop and Delete the container
-sudo docker compose down
+docker compose down
 ```
 
 
