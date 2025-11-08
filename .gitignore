@@ -23,3 +23,7 @@ Thumbs.db
 # --- Python cache ---
 __pycache__/
 *.py[cod]
+
+# Ignore Neo4j data folders
+neo4j-yelp
+neo4j-yelp.zip
