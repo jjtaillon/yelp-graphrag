@@ -4,11 +4,12 @@ services:
     container_name: neo4j-yelp
     restart: unless-stopped
     ports:
-      - "7474:7474"   # HTTP (Browser UI)
-      - "7687:7687"   # Bolt (Driver)
+      - "7474:7474"   # Neo4j HTTP Port (Browser)
+      - "7687:7687"   # Neo4j Bolt Port (Driver)
     environment:
-      - NEO4J_AUTH=neo4j/graphrag   # username: neo4j, password: graphrag
+      - NEO4J_AUTH=neo4j/graphrag   # Authn Credentials
       - NEO4J_ACCEPT_LICENSE_AGREEMENT=yes
+      - NEO4J_PLUGINS=
     volumes:
       - ./neo4j-yelp/data:/data
       - ./neo4j-yelp/import:/import
