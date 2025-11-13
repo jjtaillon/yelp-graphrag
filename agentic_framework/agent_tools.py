@@ -44,3 +44,6 @@ def update_query(state: AgentState):
     return state
 
 
+# ┌───────────────────────────────────────────────┐
+# │                TOOL DEFINITIONS               │
+# └───────────────────────────────────────────────┘
