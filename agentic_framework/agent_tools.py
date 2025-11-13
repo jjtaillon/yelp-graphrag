@@ -3,6 +3,9 @@ from langchain.tools import tool
 
 @tool
 def update_user_query(state: AgentState):
+   '''
+   TODO:
+   '''
    query = state["current_query"]
    prompt = f"""
    We have a RAG pipeline for resturant Yelp reviews in Florida
@@ -17,13 +20,20 @@ def update_user_query(state: AgentState):
 
 @tool
 def answer_with_prior_knowledge(state: AgentState):
+   '''
+   TODO:
+   '''
    query = state["current_query"]
    response = llm.invoke(query)
    state["messages"].append(AIMessage(content=response.content))
    return state
 
+
 @tool
 def ask_for_more_info(state: AgentState):
+   '''
+   TODO:
+   '''
    query = state["current_query"]
    prompt = f"""
    We have a RAG pipeline for resturant Yelp reviews in Florida
@@ -39,6 +49,9 @@ def ask_for_more_info(state: AgentState):
 
 @tool
 def update_query(state: AgentState):
-    query = state["messages"][-1].content if state["messages"] else ""
-    state["current_query"] = query
-    return state
+   '''
+   TODO:
+   '''
+   query = state["messages"][-1].content if state["messages"] else ""
+   state["current_query"] = query
+   return state

@@ -2,6 +2,9 @@ from langgraph.graph import StateGraph, START, END
 from agent_state import AgentState
 from nodes_and_edges import *
 
+# ┌───────────────────────────────────────────────┐
+# │                GRAPH DEFINITION               │
+# └───────────────────────────────────────────────┘
 # Init State Graph
 graph = StateGraph(AgentState)
 
@@ -37,7 +40,42 @@ compiled_graph = graph.compile()
 # image.show()
 
 # Save the Graph as a Mermaid PNG
-out_path = "agent_graph.png"
-with open(out_path, "wb") as f:
-    f.write(compiled_graph.get_graph().draw_mermaid_png())
-print(f"Saved agentic graph to {out_path}")
+# out_path = "agent_graph.png"
+# with open(out_path, "wb") as f:
+#     f.write(compiled_graph.get_graph().draw_mermaid_png())
+# print(f"Saved agentic graph to {out_path}")
+
+
+
+# ┌───────────────────────────────────────────────┐
+# │                  DRIVER CODE                  │
+# └───────────────────────────────────────────────┘
+# Initialize conversation state
+# state = {
+#     "messages": [],
+#     "current_query": "",
+#     "decision": ""
+# }
+
+# print("=" * 70)
+# print("Enter your question for LLM (or 'exit')\n")
+# user_input = input("User: ")
+
+# while user_input.lower().strip() != "exit":
+#     # Append the user's message to conversation
+#     state["messages"].append(HumanMessage(content=user_input))
+#     state["current_query"] = user_input
+
+#     # Run the graph
+#     result = compiled_graph.invoke(state)
+
+#     # Print the last AI response if available
+#     ai_messages = [m for m in result["messages"] if isinstance(m, AIMessage)]
+#     if ai_messages:
+#         print(f"\nAI: {ai_messages[-1].content}")
+#         print("=" * 70)
+
+#     # Update state (to preserve chat history)
+#     state = result
+
+#     user_input = input("User: ")
