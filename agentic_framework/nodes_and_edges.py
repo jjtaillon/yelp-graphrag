@@ -79,6 +79,7 @@ retriever_tool_node = ToolNode(tools = [query_graph_db])
 # ┌───────────────────────────────────────────────┐
 # │                    EDGES                      │
 # └───────────────────────────────────────────────┘
+# TODO: Improve this if needed, while implementing Orchestrator
 def conditional_edges_for_orchestrator(state: AgentState) -> str:
     """
     Conditional Edge function for orchestrator that checks whether the last message (most likely from 

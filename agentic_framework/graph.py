@@ -33,6 +33,9 @@ graph.add_edge("synthesizer", END)
 # Compile the Graph
 compiled_graph = graph.compile()
 
+# ┌───────────────────────────────────────────────┐
+# │                VISUALIZE GRAPH                │
+# └───────────────────────────────────────────────┘
 # Print the graph
 # from PIL import Image
 # import io

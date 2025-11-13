@@ -23,8 +23,4 @@ def query_graph_db():
    '''
    return
 
-
 # TODO: Might need to add tool for doing vector search as well
-
-# List of all Tools
-# tools = [clarify_user_query, query_graph_db]

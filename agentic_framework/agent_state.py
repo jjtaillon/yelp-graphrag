@@ -16,7 +16,6 @@ class AgentState(TypedDict):
     # to perform concatenation instead of replacement.
     messages: Annotated[Sequence[BaseMessage], add_messages]
 
-    # TODO: Do we need following two, since current_query is messages[-1] and decision will be modeled 
     # (and logged) by Conditional Edge Functions? 
 
     # current_query: the normalized/working query the agent is using now
