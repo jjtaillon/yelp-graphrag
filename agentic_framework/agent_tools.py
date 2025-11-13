@@ -42,8 +42,3 @@ def update_query(state: AgentState):
     query = state["messages"][-1].content if state["messages"] else ""
     state["current_query"] = query
     return state
-
-
-# ┌───────────────────────────────────────────────┐
-# │                TOOL DEFINITIONS               │
-# └───────────────────────────────────────────────┘

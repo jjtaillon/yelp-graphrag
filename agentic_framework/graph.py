@@ -1,0 +1,43 @@
+from langgraph.graph import StateGraph, START, END
+from agent_state import AgentState
+from nodes_and_edges import *
+
+# Init State Graph
+graph = StateGraph(AgentState)
+
+# Add Nodes
+graph.add_node("orchestrator", orchestrator)
+graph.add_node("orchestrator_tools", orchestrator_tool_node)
+graph.add_node("retriever", retriever)
+# graph.add_node("retriever_tools", retriever_tool_node) # TODO: Assuming Tool Call will be internally implemented by retriever
+graph.add_node("synthesizer", synthesizer)
+
+# Add Edges
+graph.add_edge(START, "orchestrator")
+graph.add_conditional_edges(
+    "orchestrator",
+    conditional_edges_for_orchestrator,
+    {
+        "end": END,
+        "orchestrator_tools": "orchestrator_tools",
+        "retriever": "retriever"
+    }
+)
+graph.add_edge("orchestrator_tools", "orchestrator")
+graph.add_edge("retriever", "synthesizer")
+graph.add_edge("synthesizer", END)
+
+# Compile the Graph
+compiled_graph = graph.compile()
+
+# Print the graph
+# from PIL import Image
+# import io
+# image = Image.open(io.BytesIO(compiled_graph.get_graph().draw_mermaid_png()))
+# image.show()
+
+# Save the Graph as a Mermaid PNG
+out_path = "agent_graph.png"
+with open(out_path, "wb") as f:
+    f.write(compiled_graph.get_graph().draw_mermaid_png())
+print(f"Saved agentic graph to {out_path}")
