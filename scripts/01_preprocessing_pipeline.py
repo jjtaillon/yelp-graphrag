@@ -6,10 +6,11 @@ import pyarrow.parquet as pq
 from pathlib import Path
 import pyarrow as pa
 import pandas as pd
+import ast
 import gc
 import os
 
-# set up hugging face authentication
+# set up hugging face authentication: export HF_TOKEN="your_token_here"
 hf_token = os.getenv("HF_TOKEN")
 if not hf_token:
     raise ValueError("HF_TOKEN environment variable not set")
@@ -27,24 +28,25 @@ data = {
     "user": "https://huggingface.co/datasets/NLP-yelp/yelp-full/resolve/main/yelp_academic_dataset_user.json",
 }
 
-dataset = load_dataset("json", data_files=data, streaming=True)
-
 
 def filter_and_save_restaurants(output_dir="data/processed/restaurants.parquet"):
     """
     Filter and save restaurant data from the business dataset.
     Extract restaurant IDs.
     """
-    business_df = dataset["business"]
+    business_df = Dataset["business"]
 
     restaurant_df = []
     restaurant_ids = set()
 
     for example in business_df:
         categories = example.get("categories")
-        if not isinstance(example["categories"], str):
+        state = example.get("state")
+
+        if not isinstance(categories, str):
             continue
-        if "Restaurants" in categories:
+
+        if "Restaurants" in categories and state == "FL":
             restaurant_df.append(example)
             restaurant_ids.add(example["business_id"])
 
@@ -68,7 +70,7 @@ def filter_users():
     Filter user data from the user dataset.
     Extract user IDs with at least 10 reviews.
     """
-    user_df = dataset["user"]
+    user_df = Dataset["user"]
 
     user_ids = set()
 
@@ -91,7 +93,7 @@ def filter_and_save_reviews(restaurant_ids, user_ids):
     """
 
     # filter reviews
-    review_df = dataset["review"]
+    review_df = Dataset["review"]
 
     review_filtered_df = []
 
@@ -114,7 +116,7 @@ def filter_and_save_reviews(restaurant_ids, user_ids):
     gc.collect()
 
     # filter tips
-    tip_df = dataset["tip"]
+    tip_df = Dataset["tip"]
 
     filtered_tips = []
 
