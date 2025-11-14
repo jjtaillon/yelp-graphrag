@@ -27,6 +27,10 @@ __pycache__/
 # Ignore DrawIO backups
 *.drawio.bkp
 
+# --- venv ---
+env
+venv
+
 # Ignore Neo4j data folders
 neo4j-yelp
 neo4j-yelp.zip
