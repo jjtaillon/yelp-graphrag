@@ -24,6 +24,9 @@ Thumbs.db
 __pycache__/
 *.py[cod]
 
+# Ignore DrawIO backups
+*.drawio.bkp
+
 # --- venv ---
 env
 venv
