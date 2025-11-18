@@ -1,4 +1,4 @@
-from langchain_core.messages import AIMessage
+from langchain_core.messages import AIMessage, SystemMessage
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from dotenv import load_dotenv
 from agent_state import AgentState
@@ -43,15 +43,76 @@ embedding_model = GoogleGenerativeAIEmbeddings(
 # ┌───────────────────────────────────────────────┐
 # │                  AGENT NODES                  │
 # └───────────────────────────────────────────────┘
+
+orchestrator_prompt = """
+You are an orchestrator agent in a RAG workflow. 
+Users will ask queries about resturants in Florida.
+Questions about resturants should be possible to answer by searching a Yelp review dataset.
+Questions should be reasonable, focused questions about resturant cuisine, details, and reviews.
+
+Your job:
+- Understand the user's query.
+- Decide if query clarification is needed.
+- Decide if retrieval from vector knowledgebase is required.
+- Or answer directly if you already have enough context.
+
+Allowed actions:
+- "clarify" → Ask user to clarify via the clarify_user_query tool.
+- "retrieve" → Send the query to the retriever agent.
+- "answer" → Directly provide the answer.
+
+Use the following structure in reasoning:
+
+Thought: (your reasoning steps)
+Action: (one of: clarify_user_query | retrieve | answer)
+Action Input: (query text sent to next step)
+
+If Action is "answer", then provide a direct answer:
+Direct Answer: (your final response to the user)
+
+Do NOT reveal the Thought steps to the user. They are internal reasoning.
+Return only the structured Action + Action Input OR a Direct Answer.
+
+"""
+
 def orchestrator(state: AgentState) -> AgentState:
     """
     Node function that represents logic for Orchestrator Agent.
-    """
-    # TODO: Implement ReAct Prompting 
-    # TODO: Call orchestrator_llm with state["messages"]
-    # TODO: Add a System Prompt
-    # TODO: Figure out how to update the decision and current_query in the AgentState
-    return
+    """    
+    messages = [
+        SystemMessage(content=orchestrator_prompt),
+        *state["messages"]
+    ]
+    
+    response = orchestrator_llm.invoke(messages)
+    output = response.content
+    
+    decision = None
+    current_query = None
+    direct_answer = None
+
+    # Extract decision, current_query, and final answer
+    if "Action:" in output: 
+        line = output.split("Action:", 1)[1].split("\n")[0].strip()
+        decision = line
+        
+    if "Action Input" in output:
+        current_query = output.split("Action Input:",1)[1].strip()
+    
+    if "Direct Answer:" in output:
+        direct_answer = output.split("Direct Answer:",1)[1].strip()
+        decision = "answer"
+    
+    # Update agent state
+    state["decision"] = decision
+    state["current_query"] = current_query
+    state["messages"].append(response)
+    
+    # If direct answer, append answer message
+    if decision == "answer" and direct_answer:
+        state["messages"].append(AIMessage(content=direct_answer))
+
+    return state
 
 
 # TODO: Check if this is needed if we are setting up MCP Client

@@ -1,4 +1,5 @@
 from langgraph.graph import StateGraph, START, END
+from langchain_core.messages import AIMessage, HumanMessage
 from agent_state import AgentState
 from nodes_and_edges import *
 
@@ -53,32 +54,32 @@ compiled_graph = graph.compile()
 # ┌───────────────────────────────────────────────┐
 # │                  DRIVER CODE                  │
 # └───────────────────────────────────────────────┘
+
 # Initialize conversation state
-# state = {
-#     "messages": [],
-#     "current_query": "",
-#     "decision": ""
-# }
+state = {
+    "messages": [],
+    "current_query": "",
+    "decision": ""
+}
 
-# print("=" * 70)
-# print("Enter your question for LLM (or 'exit')\n")
-# user_input = input("User: ")
+print("=" * 70)
+print("Enter your question for LLM (or 'exit')\n")
+user_input = input("User: ")
 
-# while user_input.lower().strip() != "exit":
-#     # Append the user's message to conversation
-#     state["messages"].append(HumanMessage(content=user_input))
-#     state["current_query"] = user_input
+while user_input.lower().strip() != "exit":
+    # Append the user's message to conversation
+    state["messages"].append(HumanMessage(content=user_input))
+    state["current_query"] = user_input
 
-#     # Run the graph
-#     result = compiled_graph.invoke(state)
+    # Run the graph
+    result = compiled_graph.invoke(state)
 
-#     # Print the last AI response if available
-#     ai_messages = [m for m in result["messages"] if isinstance(m, AIMessage)]
-#     if ai_messages:
-#         print(f"\nAI: {ai_messages[-1].content}")
-#         print("=" * 70)
+    # Print the last AI response if available
+    ai_messages = [m for m in result["messages"] if isinstance(m, AIMessage)]
+    if ai_messages:
+        print(f"\nAI: {ai_messages[-1].content}")
+        print("=" * 70)
 
-#     # Update state (to preserve chat history)
-#     state = result
-
-#     user_input = input("User: ")
+    # Update state (to preserve chat history)
+    state = result
+    user_input = input("User: ")
