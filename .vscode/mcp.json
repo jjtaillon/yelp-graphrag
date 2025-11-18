@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"neo4j-cypher-mcp-local": {
+			"url": "http://localhost:8000/api/mcp",
+			"type": "http"
+		}
+	},
+	"inputs": []
+}
