@@ -4,13 +4,18 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import HumanMessage
 from dotenv import load_dotenv
 from langchain_mcp_adapters.client import MultiServerMCPClient
+from typing import List
 
 # Load all env variables
 load_dotenv()
 
+# TODO: Modularize the code in a better fashion, instead of a single monolithic method
+
 # TODO: Add a Custom State for Short-Term Memory
 
 # TODO: Add another agent which can sythesize a natural language response
+
+# TODO: Either disable or reduce verbosity of the retry mechanism of the agent
 
 async def main():
 
@@ -65,6 +70,7 @@ async def main():
         system_prompt = system_prompt 
     )
 
+    # TODO: Adding logging for all tool calls
 
 
     print("\n ===== RETRIEVER STARTED =====")
@@ -79,12 +85,26 @@ async def main():
         result = await retriever_agent.ainvoke({'messages': messages})
 
         print("\n===== ANSWER =====\n")
+        # TODO: Improve logging over here
         print(result['messages'][-1].content)
         print("\n===== ANSWER =====\n")
 
         messages = list(result['messages'])
 
     print("\n ===== RETRIEVER FINISHED =====")
+
+
+
+def print_new_messages(messages: List, ):
+    """
+    TODO:
+    """
+
+    # TODO: If message is an AIMessage with text
+
+    # TODO: If message is an AIMessage with tool call
+
+    # TODO: If message is a ToolMessage
 
 
 
