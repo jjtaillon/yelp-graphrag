@@ -79,13 +79,44 @@ docker compose down
 
 ## Using Neo4j MCP Server (VSCode)
 
-Using the existing `mcp.json` file located under `.vscode` folder of this repository, we can connect the server to VS Code Chat and test it out.
+Using the existing `mcp.json` file located under `.vscode` folder of this repository, you can connect the server to VS Code Chat and test it out.
 
+Here are the steps:
+1. Run `docker compose up -d` to start up the docker container with two services. They might take a minute or two to spin up in a healthy state.
 
+2. Go to `mcp.json` and click on start button on top of the configured neo4j server.
 
+3. Pull up the VSCode Chat and select the agent mode. Type the following (or any Neo4j database related) question:
+```
+Give me all the nodes in the Current Neo4j Database.
+```
+4. It should give you some (or all) nodes in the DB. Verify it by checking the Neo4j Browser.
 
 
 ## Using Neo4j MCP Server (Claude Desktop)
+
+If you want to use Claude Desktop, follow these steps:
+
+1. Run `docker compose up -d` to start up the docker container with two services. They might take a minute or two to spin up in a healthy state.
+
+2. Simply add the following server configuration in `claude_desktop_config.json`:
+
+```json
+{
+    "mcpServers": {
+        "neo4j-cypher-mcp-local": {
+            "url": "http://localhost:8000/api/mcp",
+            "type": "http"
+        }
+    }
+}
+```
+
+3. Pull up the Claude Desktop and type the following (or any Neo4j database related) question:
+```
+Give me all the nodes in the Current Neo4j Database.
+```
+4. It should give you some (or all) nodes in the DB. Verify it by checking the Neo4j Browser.
 
 
 
