@@ -77,4 +77,19 @@ cd yelp-graphrag
 docker compose down
 ```
 
+## Using Neo4j MCP Server (VSCode)
+
+Using the existing `mcp.json` file located under `.vscode` folder of this repository, we can connect the server to VS Code Chat and test it out.
+
+
+
+
+
+## Using Neo4j MCP Server (Claude Desktop)
+
+
+
+
+
+
 
