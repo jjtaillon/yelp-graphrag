@@ -125,18 +125,25 @@ def save_data(
     print("Saving Data...")
 
     node_restaurant.to_csv("data/processed/node_restaurant.csv", index=False)
+    print('Restaurant node saved...')
     node_review.to_csv("data/processed/node_review.csv", index=False)
+    print('Review node saved...')
     edge_restaurant_review.to_csv(
         "data/processed/edge_restaurant_review.csv", index=False
     )
+    print('Review to restaurant edge saved...')
     node_location.to_csv("data/processed/node_location.csv", index=False)
+    print('Location node saved...')
     edge_restaurant_location.to_csv(
         "data/processed/edge_restaurant_location.csv", index=False
     )
+    print('Location to restaurant edge saved...')
     node_category.to_csv("data/processed/node_category.csv", index=False)
+    print('Category node saved...')
     edge_restaurant_category.to_csv(
         "data/processed/edge_restaurant_category.csv", index=False
     )
+    print('Category to restaurant edge saved...')
 
 
 if __name__ == "__main__":

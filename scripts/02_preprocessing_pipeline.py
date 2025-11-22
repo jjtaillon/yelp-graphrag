@@ -586,6 +586,34 @@ def filter_restaurant_columns(df):
     return df
 
 
+def fix_city(df):
+    print(f"Number of cities before fix: {len(df['city'].unique())}")
+    to_replace = {
+        "Tampa,Fl": "Tampa",
+        "Tampa Florida": "Tampa",
+        "Saintt Petersburg": "St. Petersburg",
+        "Saint Petersburg": "St. Petersburg",
+        "St Petersburg": "St. Petersburg",
+        "St Pete": "St. Petersburg",
+        "St.Petersburg": "St. Petersburg",
+        "St Petersurg": "St. Petersburg",
+        "Saint Petersburg Beach": "St. Pete Beach",
+        "Saint Pete Beach": "St. Pete Beach",
+        "St Pete Beach": "St. Pete Beach",
+        "Saint Leo": "St. Leo",
+        "Land O Lakes": "Land O' Lakes",
+        "Land O'Lakes": "Land O' Lakes",
+        "Redington Shore": "Redington Shores",
+        "Town 'N' Country": "Town N Country",
+        "Hernando Bch": "Hernando Beach",
+    }
+
+    df["city"] = df["city"].replace(to_replace)
+    print(f"Number of cities after fix: {len(df['city'].unique())}")
+    
+    return df
+
+
 if __name__ == "__main__":
     DEVICE = 0  # use GPU if available; set -1 for CPU
     zero_shot = pipeline(
@@ -605,7 +633,8 @@ if __name__ == "__main__":
     restaurant_normalized_df = normalize_restaurant_data(restaurant_cat_filtered_df)
     review_cleaned_df = clean_reviews(review_df)
     attributes_restaurant_df = attributes_metadata(restaurant_normalized_df)
-    final_restaurant_df = filter_restaurant_columns(attributes_restaurant_df)
+    filtered_restaurant_df = filter_restaurant_columns(attributes_restaurant_df)
+    final_restaurant_df = fix_city(filtered_restaurant_df)
 
     print("Saving processed datasets locally...")
 
