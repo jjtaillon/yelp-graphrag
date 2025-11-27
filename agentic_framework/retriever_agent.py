@@ -1,11 +1,11 @@
 import asyncio
-from langchain.agents import create_agent
+from langchain.agents import create_agent, AgentState
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import HumanMessage
 from dotenv import load_dotenv
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from typing import List
-from
+from langgraph.graph import StateGraph, START, END
 
 # Load all env variables
 load_dotenv()
@@ -17,6 +17,11 @@ load_dotenv()
 # TODO: Add another agent which can sythesize a natural language response
 
 # TODO: Either disable or reduce verbosity of the retry mechanism of the agent
+
+
+def synthesizer_agent(state: AgentState) -> AgentState:
+    return
+
 
 async def main():
 
@@ -77,30 +82,17 @@ async def main():
     # TODO: Create another agent (non-AI) that gets the output of retriever agent
 
     # ┌───────────────────────────────────────────────┐
-    # │                GRAPH DEFINITION               │
+    # │             CUSTOM GRAPH DEFINITION           │
     # └───────────────────────────────────────────────┘
     # Init State Graph
     graph = StateGraph(AgentState)
 
     # Add Nodes
-    graph.add_node("orchestrator", orchestrator)
-    graph.add_node("orchestrator_tools", orchestrator_tool_node)
-    graph.add_node("retriever", retriever)
-    # graph.add_node("retriever_tools", retriever_tool_node) # TODO: Assuming Tool Call will be internally implemented by retriever
-    graph.add_node("synthesizer", synthesizer)
+    graph.add_node("retriever", retriever_agent)
+    graph.add_node("synthesizer", synthesizer_agent)
 
     # Add Edges
-    graph.add_edge(START, "orchestrator")
-    graph.add_conditional_edges(
-        "orchestrator",
-        conditional_edges_for_orchestrator,
-        {
-            "end": END,
-            "orchestrator_tools": "orchestrator_tools",
-            "retriever": "retriever"
-        }
-    )
-    graph.add_edge("orchestrator_tools", "orchestrator")
+    graph.add_edge(START, "retriever")
     graph.add_edge("retriever", "synthesizer")
     graph.add_edge("synthesizer", END)
 
@@ -117,10 +109,10 @@ async def main():
     # image.show()
 
     # Save the Graph as a Mermaid PNG
-    # out_path = "agent_graph.png"
-    # with open(out_path, "wb") as f:
-    #     f.write(compiled_graph.get_graph().draw_mermaid_png())
-    # print(f"Saved agentic graph to {out_path}")
+    out_path = "agent_graph.png"
+    with open(out_path, "wb") as f:
+        f.write(compiled_graph.get_graph().draw_mermaid_png())
+    print(f"Saved agentic graph to {out_path}")
 
 
 
