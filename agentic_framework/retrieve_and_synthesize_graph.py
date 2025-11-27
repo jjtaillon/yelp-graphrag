@@ -20,6 +20,13 @@ logging.basicConfig(
 logger = logging.getLogger("retrieve_and_synthesize_graph")
 
 
+# TODO: We might still wanna work with a Custom State. Look into what the orchestrator will be passing on
+# to the retriever.
+
+# TODO: Test with a dummy orchestrator agent
+
+# TODO: Check if we can work with standard python print instead of logger (or decrease verbosity of logger)
+
 # ┌───────────────────────────────────────────────┐
 # │                 SETUP HELPERS                 │
 # └───────────────────────────────────────────────┘
