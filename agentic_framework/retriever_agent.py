@@ -5,6 +5,7 @@ from langchain_core.messages import HumanMessage
 from dotenv import load_dotenv
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from typing import List
+from
 
 # Load all env variables
 load_dotenv()
@@ -73,25 +74,78 @@ async def main():
     # TODO: Adding logging for all tool calls
 
 
-    print("\n ===== RETRIEVER STARTED =====")
-    messages = []
-    while True:
-        user_input = input("\nEnter your question: ")
-        if user_input.lower() in ['exit', 'quit']:
-            break
+    # TODO: Create another agent (non-AI) that gets the output of retriever agent
 
-        messages.append(HumanMessage(content = user_input))
+    # ┌───────────────────────────────────────────────┐
+    # │                GRAPH DEFINITION               │
+    # └───────────────────────────────────────────────┘
+    # Init State Graph
+    graph = StateGraph(AgentState)
 
-        result = await retriever_agent.ainvoke({'messages': messages})
+    # Add Nodes
+    graph.add_node("orchestrator", orchestrator)
+    graph.add_node("orchestrator_tools", orchestrator_tool_node)
+    graph.add_node("retriever", retriever)
+    # graph.add_node("retriever_tools", retriever_tool_node) # TODO: Assuming Tool Call will be internally implemented by retriever
+    graph.add_node("synthesizer", synthesizer)
 
-        print("\n===== ANSWER =====\n")
-        # TODO: Improve logging over here
-        print(result['messages'][-1].content)
-        print("\n===== ANSWER =====\n")
+    # Add Edges
+    graph.add_edge(START, "orchestrator")
+    graph.add_conditional_edges(
+        "orchestrator",
+        conditional_edges_for_orchestrator,
+        {
+            "end": END,
+            "orchestrator_tools": "orchestrator_tools",
+            "retriever": "retriever"
+        }
+    )
+    graph.add_edge("orchestrator_tools", "orchestrator")
+    graph.add_edge("retriever", "synthesizer")
+    graph.add_edge("synthesizer", END)
 
-        messages = list(result['messages'])
+    # Compile the Graph
+    compiled_graph = graph.compile()
 
-    print("\n ===== RETRIEVER FINISHED =====")
+    # ┌───────────────────────────────────────────────┐
+    # │                VISUALIZE GRAPH                │
+    # └───────────────────────────────────────────────┘
+    # Print the graph
+    # from PIL import Image
+    # import io
+    # image = Image.open(io.BytesIO(compiled_graph.get_graph().draw_mermaid_png()))
+    # image.show()
+
+    # Save the Graph as a Mermaid PNG
+    # out_path = "agent_graph.png"
+    # with open(out_path, "wb") as f:
+    #     f.write(compiled_graph.get_graph().draw_mermaid_png())
+    # print(f"Saved agentic graph to {out_path}")
+
+
+
+    # ┌───────────────────────────────────────────────┐
+    # │         DRIVER CODE FOR RETRIEVER ONLY        │
+    # └───────────────────────────────────────────────┘
+    # print("\n ===== RETRIEVER STARTED =====")
+    # messages = []
+    # while True:
+    #     user_input = input("\nEnter your question: ")
+    #     if user_input.lower() in ['exit', 'quit']:
+    #         break
+
+    #     messages.append(HumanMessage(content = user_input))
+
+    #     result = await retriever_agent.ainvoke({'messages': messages})
+
+    #     print("\n===== ANSWER =====\n")
+    #     # TODO: Improve logging over here
+    #     print(result['messages'][-1].content)
+    #     print("\n===== ANSWER =====\n")
+
+    #     messages = list(result['messages'])
+
+    # print("\n ===== RETRIEVER FINISHED =====")
 
 
 
