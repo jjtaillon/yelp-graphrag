@@ -23,15 +23,14 @@ logger = logging.getLogger("retrieve_and_synthesize_graph")
 # TODO: We might still wanna work with a Custom State. Look into what the orchestrator will be passing on
 # to the retriever.
 
-# TODO: Test with a dummy orchestrator agent
+# TODO: Test with a dummy orchestrator agent and use it in the graph
 
 # TODO: Check if we can work with standard python print instead of logger (or decrease verbosity of logger)
 
 # ┌───────────────────────────────────────────────┐
 # │                 SETUP HELPERS                 │
 # └───────────────────────────────────────────────┘
-# TODO: Check if this can be made Sync
-async def setup_mcp_client() -> MultiServerMCPClient:
+def setup_mcp_client() -> MultiServerMCPClient:
     """
     Create and return an initialized MCP client.
     Make sure to call `await client.close()` in a `finally` block when done.
@@ -186,7 +185,7 @@ async def run_agentic_app(retriever_agent):
     while True:
         print("\n===== USER_QUERY =====\n")
         # Offload blocking stdin read to a thread
-        user_input = await asyncio.to_thread(input, "\nEnter your question: ")
+        user_input = await asyncio.to_thread(input, "Enter your question: ")
         print("\n===== USER_QUERY =====\n")
 
         user_input = user_input.strip()
@@ -253,7 +252,7 @@ async def main():
     the setup, execution, and cleanup.
     """
     # Initialize the Neo4j Cypher MCP Client
-    mcp_client = await setup_mcp_client()
+    mcp_client = setup_mcp_client()
 
     try:
 
