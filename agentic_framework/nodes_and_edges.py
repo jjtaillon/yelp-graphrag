@@ -1,114 +1,80 @@
-from langchain_core.messages import AIMessage
-from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
-from dotenv import load_dotenv
-from agent_state import AgentState
-from tools import clarify_user_query, query_graph_db
-from langgraph.prebuilt import ToolNode
-from dotenv import load_dotenv
-
-# Load all env variables
-load_dotenv()
+from langchain.agents import AgentState
 
 # ┌───────────────────────────────────────────────┐
-# │             LLMS & EMBEDDING MODEL            │
+# │                 Agent Prompts                 │
 # └───────────────────────────────────────────────┘
-# Init LLMs
-# Init Orchestrator LLM (Fast Thinking Model)
-orchestrator_llm = ChatGoogleGenerativeAI(
-    model = "gemini-2.5-flash"
-)
+orchestrator_system_prompt = """
+You are an orchestrator agent in a RAG workflow. 
+Users will ask queries about resturants in Florida.
+Questions about resturants should be possible to answer by searching a Yelp review dataset.
+Questions should be reasonable, focused questions about resturant cuisine, details, and reviews.
 
-# Bind clarify_user_query tool to the Orchestrator's LLM
-orchestrator_llm = orchestrator_llm.bind_tools([clarify_user_query])
+Your job:
+1. Understand the user's question.
+2. Decide whether the question needs clarification, retrieval, or direct answering.
+3. Output ONLY a structured action response, not reasoning.
 
-# Init Retriever LLM (Good at Coding Model)
-retriever_llm = ChatGoogleGenerativeAI(
-    model = "gemini-2.5-pro"
-)
+Tools:
+- Use **clarify_user_query** if the user question is vague, ambiguous
+Ambiguous Examples: 
+    - "Find me a good place to eat."
+    - "What are the best restaurants?"
+    - "Tell me about restaurants in Florida."
 
-# Bind query_graph_db tool to the Retriever's LLM
-retriever_llm = retriever_llm.bind_tools([query_graph_db])
+Actions:
+- Use **retriever** if the question requires information from the Yelp review dataset (facts, menus, chef names, prices, ratings, reviews, cuisine details).
+    - If using **retriever**, return: retriever: <query>
 
-# Init Sythesizer LLM (Good at Combining text)
-synthesizer_llm = ChatGoogleGenerativeAI(
-    model = "gemini-2.5-pro"
-)
+- Use **answer** ONLY if the answer is obvious without retrieval (e.g., general knowledge).
+    - If using **answer**, return: answer: <final answer>
+"""
 
-# Init Embedding Model
-embedding_model = GoogleGenerativeAIEmbeddings(
-    model="models/gemini-embedding-001"
-)
+retriever_system_prompt = """
+You are a helpful AI Assistant, whose job is to query a Knowledge Graph in Neo4j and return results
+in natural language back to the user.
 
+You have access to following tools from the mcp-neo4j-cypher server:
+1. "get_neo4j_schema" : View the graph schema
+2. "read_neo4j_cypher" : Execute Cypher query to read data from the Neo4j Knowledege Graph database.
 
-# ┌───────────────────────────────────────────────┐
-# │                  AGENT NODES                  │
-# └───────────────────────────────────────────────┘
-def orchestrator(state: AgentState) -> AgentState:
-    """
-    Node function that represents logic for Orchestrator Agent.
-    """
-    # TODO: Implement ReAct Prompting 
-    # TODO: Call orchestrator_llm with state["messages"]
-    # TODO: Add a System Prompt
-    # TODO: Figure out how to update the decision and current_query in the AgentState
-    return
+You might sometimes get errors from query executions, so you have to change your query and re-execute 
+them until you get a successful response.
+"""
 
+synthesizer_system_prompt = """
+You are a synthesizer agent in a RAG workflow.
+Your job is to take the retrieved information from the Knowledge Graph and synthesize it into a coherent, concise answer for the user.
 
-# TODO: Check if this is needed if we are setting up MCP Client
-def retriever(state: AgentState) -> AgentState:
-    """
-    Node function that represents logic for Retriever Agent.
-    """
-    return
+Rules:
+- Use the retrieved information to construct your answer.
+- The final answer is directly relevant to the user's original question.
+- Do not include any tool calls in your response.
+- Response should be clear and easy to understand.
+"""
 
-
-def synthesizer(state: AgentState) -> AgentState:
-    """
-    Node function that represents logic for Synthesizer Agent.
-    """
-    return
-
-
-# ┌───────────────────────────────────────────────┐
-# │                   TOOL NODES                  │
-# └───────────────────────────────────────────────┘
-orchestrator_tool_node = ToolNode(tools = [clarify_user_query])
-retriever_tool_node = ToolNode(tools = [query_graph_db])
 
 
 # ┌───────────────────────────────────────────────┐
 # │                    EDGES                      │
 # └───────────────────────────────────────────────┘
-# TODO: Improve this if needed, while implementing Orchestrator
+
 def conditional_edges_for_orchestrator(state: AgentState) -> str:
     """
     Conditional Edge function for orchestrator that checks whether the last message (most likely from 
     Orchestrator) contains tool calls or further agent calls.
 
     Routing rules:
-      1) If the Orchestrator called clarify_user_query -> 'orchestrator_tools'
-      2) Else if Orchestrator decided to retrieve -> 'retriever'
-      3) Else -> 'end' (final answer)
-    Assumes Orchestrator sets state['current_query'] and state['decision'] in its node return.
+    - retiever: If the last message contains "retriever: <query>"
+    - answer: If the last message contains "answer: <final answer>"
     """
     last_message = state["messages"][-1]
 
-    # 1) If tool call present for clarification, execute the tool
-    if isinstance(last_message, AIMessage):
-        tool_calls = getattr(last_message, "tool_calls", None) or []
-        for tc in tool_calls:
-            if (tc.get("name") or "").lower() == "clarify_user_query":
-                return "orchestrator_tools"
-
-    # 2) Otherwise, rely on explicit decision placed in AgentState by the Orchestrator node
-    decision = (state.get("decision") or "").strip().lower()
-    if decision in {"retrieve", "retriever"}:
+    if "retriever:" in last_message.content.lower():
         return "retriever"
-    if decision == "clarify":
-        # Safety: if the model decided clarify but didn't issue a tool-call, still route to tools
-        return "orchestrator_tools"
+    elif "answer:" in last_message.content.lower():
+        return "end"
 
-    # 3) Default: treat as final answer
+    # Default: final answer
     return "end"
 
 
