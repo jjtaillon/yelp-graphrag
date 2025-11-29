@@ -1,7 +1,7 @@
 import asyncio
 from langgraph.graph import StateGraph, START, END
 from langchain_core.messages import AIMessage, HumanMessage
-from agent_state import AgentState
+from langchain.agents import AgentState
 from nodes_and_edges import *
 
 # ┌───────────────────────────────────────────────┐

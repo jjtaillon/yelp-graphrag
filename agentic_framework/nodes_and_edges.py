@@ -25,10 +25,19 @@ Your job:
 2. Decide whether the question needs clarification, retrieval, or direct answering.
 3. Output ONLY a structured action response, not reasoning.
 
-Allowed actions:
-- Use **clarify** if the user question is vague, ambiguous, or does not mention a restaurant, location, cuisine, or review criteria.
+Tools:
+- Use **clarify_user_query** if the user question is vague, ambiguous
+Ambiguous Examples: 
+    - "Find me a good place to eat."
+    - "What are the best restaurants?"
+    - "Tell me about restaurants in Florida."
+
+Actions:
 - Use **retriever** if the question requires information from the Yelp review dataset (facts, menus, chef names, prices, ratings, reviews, cuisine details).
-- Use **answer** ONLY if the answer is obvious without retrieval (e.g., general common-sense knowledge).
+    - If using **retriever**, return: retriever: <query>
+
+- Use **answer** ONLY if the answer is obvious without retrieval (e.g., general knowledge).
+    - If using **answer**, return: answer: <final answer>
 """
 
 retriever_system_prompt = """
@@ -43,45 +52,56 @@ You might sometimes get errors from query executions, so you have to change your
 them until you get a successful response.
 """
 
+synthesizer_system_prompt = """
+You are a synthesizer agent in a RAG workflow.
+Your job is to take the retrieved information from the Knowledge Graph and synthesize it into a coherent, concise answer for the user.
+
+Rules:
+- Use the retrieved information to construct your answer.
+- The final answer is directly relevant to the user's original question.
+- Do not include any tool calls in your response.
+- Response should be clear and easy to understand.
+"""
+
 
 # ┌───────────────────────────────────────────────┐
 # │             LLMS & EMBEDDING MODEL            │
 # └───────────────────────────────────────────────┘
 
-# Init Orchestrator Agent
-orchestrator_llm = ChatGoogleGenerativeAI(
-    model = "gemini-2.5-flash"
-)
-orchestrator_agent = create_agent(
-    model = orchestrator_llm,
-    tools = [clarify_user_query],
-    system_prompt = orchestrator_system_prompt 
-)
+# # Init Orchestrator Agent
+# orchestrator_llm = ChatGoogleGenerativeAI(
+#     model = "gemini-2.5-flash"
+# )
+# orchestrator_agent = create_agent(
+#     model = orchestrator_llm,
+#     tools = [clarify_user_query],
+#     system_prompt = orchestrator_system_prompt 
+# )
 
-# Init Retriever Agent
-retriever_llm = ChatGoogleGenerativeAI(
-    model = "gemini-2.5-pro"
-)
-retriever_agent = create_agent(
-    model = retriever_llm,
-    # tools = filtered_neo4j_tools,
-    system_prompt = retriever_system_prompt 
-)
+# # Init Retriever Agent
+# retriever_llm = ChatGoogleGenerativeAI(
+#     model = "gemini-2.5-pro"
+# )
+# retriever_agent = create_agent(
+#     model = retriever_llm,
+#     # tools = filtered_neo4j_tools,
+#     system_prompt = retriever_system_prompt 
+# )
 
-# Init Synthesizer Agent
-synthesizer_llm = ChatGoogleGenerativeAI(
-    model = "gemini-2.5-pro"
-)
-synthesizer_agent = create_agent(
-    model = synthesizer_llm,
-    # tools = [],
-    system_prompt = retriever_system_prompt 
-)
+# # Init Synthesizer Agent
+# synthesizer_llm = ChatGoogleGenerativeAI(
+#     model = "gemini-2.5-pro"
+# )
+# synthesizer_agent = create_agent(
+#     model = synthesizer_llm,
+#     # tools = [],
+#     system_prompt = retriever_system_prompt 
+# )
 
-# Init Embedding Model
-embedding_model = GoogleGenerativeAIEmbeddings(
-    model="models/gemini-embedding-001"
-)
+# # Init Embedding Model
+# embedding_model = GoogleGenerativeAIEmbeddings(
+#     model="models/gemini-embedding-001"
+# )
 
 
 # ┌───────────────────────────────────────────────┐
@@ -89,62 +109,54 @@ embedding_model = GoogleGenerativeAIEmbeddings(
 # └───────────────────────────────────────────────┘
 
 
-async def orchestrator(state: AgentState) -> AgentState:
-    """
-    Node function that represents logic for Orchestrator Agent.
-    """    
-    messages = state["messages"]
+# async def orchestrator(state: AgentState) -> AgentState:
+#     """
+#     Node function that represents logic for Orchestrator Agent.
+#     """    
+#     messages = state["messages"]
     
-    response = await orchestrator_agent.ainvoke(messages)
-    state["messages"].append(AIMessage(content=response))
+#     response = await orchestrator_agent.ainvoke(messages)
+#     state["messages"].append(AIMessage(content=response))
 
-    return state
-
-
-async def retriever(state: AgentState) -> AgentState:
-    pass
+#     return state
 
 
-async def synthesizer(state: AgentState) -> AgentState:
-    """
-    Node function that represents logic for Synthesizer Agent.
-    """
-    return
+# async def retriever(state: AgentState) -> AgentState:
+#     pass
+
+
+# async def synthesizer(state: AgentState) -> AgentState:
+#     """
+#     Node function that represents logic for Synthesizer Agent.
+#     """
+#     return
 
 
 # ┌───────────────────────────────────────────────┐
 # │                   TOOL NODES                  │
 # └───────────────────────────────────────────────┘
-orchestrator_tool_node = ToolNode(tools = [clarify_user_query])
-# retriever_tool_node = ToolNode(tools = [query_graph_db])
+# orchestrator_tool_node = ToolNode(tools = [clarify_user_query])
 
 
 # ┌───────────────────────────────────────────────┐
 # │                    EDGES                      │
 # └───────────────────────────────────────────────┘
-# TODO: Improve this if needed, while implementing Orchestrator
+
 def conditional_edges_for_orchestrator(state: AgentState) -> str:
     """
     Conditional Edge function for orchestrator that checks whether the last message (most likely from 
     Orchestrator) contains tool calls or further agent calls.
 
     Routing rules:
-      1) If the Orchestrator called clarify_user_query -> 'orchestrator_tools'
-      2) Else if Orchestrator decided to retrieve -> 'retriever agent'
-      3) Else -> 'end' (final answer)
+    - retiever: If the last message contains "retriever: <query>"
+    - answer: If the last message contains "answer: <final answer>"
     """
     last_message = state["messages"][-1]
 
-    # Grab tool calls
-    tool_calls = getattr(last_message, "tool_calls", []) or last_message.additional_kwargs.get("tool_calls", [])
-
-    for tc in tool_calls:
-        name = (tc.get("name") or "").lower()
-        if name == "clarify_user_query":
-            return "orchestrator_tools"
-        
-        elif name == "retriever_tool":  # Name of your retrieval tool
-            return "retriever"
+    if "retriever:" in last_message.content.lower():
+        return "retriever"
+    elif "answer:" in last_message.content.lower():
+        return "end"
 
     # Default: final answer
     return "end"

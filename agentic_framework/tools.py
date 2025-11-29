@@ -8,8 +8,6 @@ def clarify_user_query(clarification_msg: str) -> str:
    '''
    This tool prompts user to clarify ambiguity in the original query that the user provided.
    '''
-   # TODO: Add a well formatted msg that asks user to provide a minimum set of info (location, category, etc.)
-   # TODO: [FUTURE ENHANCEMENT] Add validation logic for user input
    
    clarification_msg = """
    Your request is not clear. 
@@ -20,8 +18,10 @@ def clarify_user_query(clarification_msg: str) -> str:
    
    Example: 'Find the best seafood restaurants in Miami with at least 4 stars.'
    """
-   
-   return clarification_msg
+
+   updated_query = input(clarification_msg + "\nUser Clarification: ")
+
+   return updated_query
 
 
 # TODO: Either Finish this method or replace this with an MCP client
