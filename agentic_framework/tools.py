@@ -22,15 +22,3 @@ def clarify_user_query(clarification_msg: str) -> str:
    updated_query = input(clarification_msg + "\nUser Clarification: ")
 
    return updated_query
-
-
-# TODO: Either Finish this method or replace this with an MCP client
-@tool
-def query_graph_db():
-   '''
-   This tool searches the Neo4j Yelp Knowledge Graph using a cypher query and retrieves a subgraph of Restaurants
-   and their associated Reviews (with Text and Embeddings of the Text).
-   '''
-   return
-
-# TODO: Might need to add tool for doing vector search as well

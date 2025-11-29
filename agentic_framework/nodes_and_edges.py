@@ -1,15 +1,4 @@
-from langchain_core.messages import AIMessage, SystemMessage
-from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
-from dotenv import load_dotenv
-from agent_state import AgentState
-from tools import clarify_user_query, query_graph_db
-from langgraph.prebuilt import ToolNode
-from dotenv import load_dotenv
-from langchain.agents import create_agent
-
-
-# Load all env variables
-load_dotenv()
+from langchain.agents import AgentState
 
 # ┌───────────────────────────────────────────────┐
 # │                 Agent Prompts                 │
@@ -63,79 +52,6 @@ Rules:
 - Response should be clear and easy to understand.
 """
 
-
-# ┌───────────────────────────────────────────────┐
-# │             LLMS & EMBEDDING MODEL            │
-# └───────────────────────────────────────────────┘
-
-# # Init Orchestrator Agent
-# orchestrator_llm = ChatGoogleGenerativeAI(
-#     model = "gemini-2.5-flash"
-# )
-# orchestrator_agent = create_agent(
-#     model = orchestrator_llm,
-#     tools = [clarify_user_query],
-#     system_prompt = orchestrator_system_prompt 
-# )
-
-# # Init Retriever Agent
-# retriever_llm = ChatGoogleGenerativeAI(
-#     model = "gemini-2.5-pro"
-# )
-# retriever_agent = create_agent(
-#     model = retriever_llm,
-#     # tools = filtered_neo4j_tools,
-#     system_prompt = retriever_system_prompt 
-# )
-
-# # Init Synthesizer Agent
-# synthesizer_llm = ChatGoogleGenerativeAI(
-#     model = "gemini-2.5-pro"
-# )
-# synthesizer_agent = create_agent(
-#     model = synthesizer_llm,
-#     # tools = [],
-#     system_prompt = retriever_system_prompt 
-# )
-
-# # Init Embedding Model
-# embedding_model = GoogleGenerativeAIEmbeddings(
-#     model="models/gemini-embedding-001"
-# )
-
-
-# ┌───────────────────────────────────────────────┐
-# │                  AGENT NODES                  │
-# └───────────────────────────────────────────────┘
-
-
-# async def orchestrator(state: AgentState) -> AgentState:
-#     """
-#     Node function that represents logic for Orchestrator Agent.
-#     """    
-#     messages = state["messages"]
-    
-#     response = await orchestrator_agent.ainvoke(messages)
-#     state["messages"].append(AIMessage(content=response))
-
-#     return state
-
-
-# async def retriever(state: AgentState) -> AgentState:
-#     pass
-
-
-# async def synthesizer(state: AgentState) -> AgentState:
-#     """
-#     Node function that represents logic for Synthesizer Agent.
-#     """
-#     return
-
-
-# ┌───────────────────────────────────────────────┐
-# │                   TOOL NODES                  │
-# └───────────────────────────────────────────────┘
-# orchestrator_tool_node = ToolNode(tools = [clarify_user_query])
 
 
 # ┌───────────────────────────────────────────────┐

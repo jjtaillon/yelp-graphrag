@@ -99,19 +99,17 @@ async def main():
       if user_input.lower().strip() == "exit":
          break
 
-      # Append user's message
       state["messages"].append(HumanMessage(content=user_input))
-
-      # Run the graph async
+      
+      # Run graph async
       result = await compiled_graph.ainvoke(state)
 
-   # Print last AI message
-   last_msg = result["messages"][-1]
-   if isinstance(last_msg, AIMessage):
-      print(f"\nAI: {last_msg.content}")
-      print("=" * 70)
+      # Print the final response
+      last_msg = result["messages"][-1]
+      if isinstance(last_msg, AIMessage):
+         print(f"\nAI: {last_msg.content}")
+         print("=" * 70)
 
-      # Update state
       state = result
    
 # Driver Code
