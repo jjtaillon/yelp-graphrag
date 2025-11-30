@@ -1,4 +1,5 @@
 from langchain.agents import AgentState
+from langchain.messages import AIMessage
 
 # ┌───────────────────────────────────────────────┐
 # │                 Agent Prompts                 │
@@ -7,7 +8,7 @@ orchestrator_system_prompt = """
 You are an orchestrator agent in a RAG workflow. 
 Users will ask queries about resturants in Florida.
 Questions about resturants should be possible to answer by searching a Yelp review dataset.
-Questions should be reasonable, focused questions about resturant cuisine, details, and reviews.
+Questions should be reasonable, focused about resturant cuisine, details, and reviews.
 
 Your job:
 1. Understand the user's question.
@@ -69,11 +70,18 @@ def conditional_edges_for_orchestrator(state: AgentState) -> str:
     """
     last_message = state["messages"][-1]
 
-    if "retriever:" in last_message.content.lower():
-        return "retriever"
-    elif "answer:" in last_message.content.lower():
-        return "end"
+    if isinstance(last_message, AIMessage):
+        msg_content_list = last_message.content
+        for msg_content in msg_content_list:
+            if 'type' in msg_content and msg_content['type'] == 'text':
+                if "retriever:" in msg_content['text'].lower():
+                    print("Calling retriever")
+                    return "retriever"
+                elif "answer:" in msg_content['text'].lower():
+                    print("Calling end")
+                    return "end"
 
+    print("Calling end (Default)")
     # Default: final answer
     return "end"
 
