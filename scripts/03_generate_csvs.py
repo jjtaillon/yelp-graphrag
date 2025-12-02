@@ -1,6 +1,18 @@
 # Generate CSV's for Neo4j Knowledge Graph Creation
 import pandas as pd
+import json
 import uuid
+
+
+def clean_embedding(arr):
+    if arr is None:
+        return ""
+    if isinstance(arr, list):
+        return ";".join(str(float(x)) for x in arr)
+    # If stored as numpy-text string: "[1.0 2.0 ...]"
+    s = str(arr).replace("[", "").replace("]", "").replace("\n", " ")
+    numbers = [x for x in s.split(" ") if x.strip() != ""]
+    return ";".join(numbers)
 
 
 def import_data():
@@ -12,9 +24,16 @@ def import_data():
         "data/embeddings/final_reviews_with_all_columns.parquet",
         columns=["review_id", "embedding"],
     )
+    print("Review Data Loaded...")
+
+    review["text"] = review["text"].astype(str).str.replace("\n", " ")
+    review["text"] = review["text"].str.replace('"', "'")
+    print("Review Text Cleaned...")
 
     review = review.merge(review_embeddings, on="review_id", how="left")
-    print("Review Data Loaded and Embeddings Merged...")
+    print("Embeddings Merged...")
+#    review["embedding"] = review["embedding"].apply(clean_embedding)
+#    print("Embeddings Cleaned...")
 
     return restaurant, review
 
@@ -113,6 +132,24 @@ def nodes_edges(restaurant, review):
     # restaurant
     restaurant = restaurant.drop(columns="city")
     restaurant = restaurant.drop(columns="categories")
+
+    dict_columns = [
+        "hours",
+        "alcohol",
+        "best_nights",
+        "business_parking",
+        "dietary_restrictions",
+    ]
+
+    for col in dict_columns:
+        if col in restaurant.columns:
+            restaurant[col] = restaurant[col].apply(
+                lambda x: json.dumps(x) if isinstance(x, dict) else str(x)
+            )
+
+    if "is_open" in restaurant.columns:
+        restaurant["is_open"] = restaurant["is_open"].astype(str).str.lower()
+
     node_restaurant = restaurant.rename(
         columns={
             "business_id": "restaurant_id:ID(Restaurant-ID)",
@@ -148,24 +185,24 @@ def save_data(
 ):
     print("Saving Data...")
 
-    node_restaurant.to_csv("data/processed/node_restaurant.csv", index=False)
+    node_restaurant.to_csv("data/processed/node_restaurant.csv", index=False, quoting=1)
     print("Restaurant node saved...")
-    node_review.to_csv("data/processed/node_review.csv", index=False)
+    node_review.to_csv("data/processed/node_review.csv", index=False, quoting=1)
     print("Review node saved...")
     edge_restaurant_review.to_csv(
-        "data/processed/edge_restaurant_review.csv", index=False
+        "data/processed/edge_restaurant_review.csv", index=False, quoting=1
     )
     print("Review to restaurant edge saved...")
-    node_location.to_csv("data/processed/node_location.csv", index=False)
+    node_location.to_csv("data/processed/node_location.csv", index=False, quoting=1)
     print("Location node saved...")
     edge_restaurant_location.to_csv(
-        "data/processed/edge_restaurant_location.csv", index=False
+        "data/processed/edge_restaurant_location.csv", index=False, quoting=1
     )
     print("Location to restaurant edge saved...")
-    node_category.to_csv("data/processed/node_category.csv", index=False)
+    node_category.to_csv("data/processed/node_category.csv", index=False, quoting=1)
     print("Category node saved...")
     edge_restaurant_category.to_csv(
-        "data/processed/edge_restaurant_category.csv", index=False
+        "data/processed/edge_restaurant_category.csv", index=False, quoting=1
     )
     print("Category to restaurant edge saved...")
 
