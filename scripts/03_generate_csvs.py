@@ -33,10 +33,11 @@ def import_data():
 
     review = review.merge(review_embeddings, on="review_id", how="left")
     print("Embeddings Merged...")
-    # review["embedding"] = review["embedding"].apply(clean_embedding) commented out since function no longer in use
-    review["embedding"] = review["embedding"].apply(
-        lambda arr: "[" + ",".join(str(x) for x in arr) + "]"
-    )
+    #    review["embedding"] = review["embedding"].apply(clean_embedding) commented out since function no longer in use
+    #    review["embedding"] = review["embedding"].apply(
+    #        lambda arr: "[" + ",".join(str(x) for x in arr) + "]"
+    #    )
+    review["embedding"] = review["embedding"].apply(lambda x: ";".join(map(str, x)))
     print("Embeddings Cleaned...")
 
     review["date"] = pd.to_datetime(review["date"]).dt.strftime("%Y-%m-%dT%H:%M:%S")
