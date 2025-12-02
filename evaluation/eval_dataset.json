@@ -1,0 +1,214 @@
+[
+  {
+    "id": 1,
+    "question": "What are the best Mexican restaurants in Tampa, Florida?",
+    "answer": "Xtreme Tacos - Seminole Heights is the highest rated Mexican resturant in Tampa Florida with 5 stars and 145 reviews. Rene'S Mexican Kitchen, Azteca Rojo, and Pinch A Taco are also 5 star options for Mexican food Tampa",
+    "type": "lookup",
+    "expected_entities": ["Xtreme Tacos", "Mexican", "Tampa", "5 stars"]
+  },
+  {
+    "id": 2,
+    "question": "Which sushi restaurants in Clearwater have the highest average ratings?",
+    "answer": "Ken Sushi & Asian Bistro has the highest average rating of 4.5 stars with 385 reviews. It is a highly rated Sushi restaurant in Clearwater, Florida.",
+    "type": "lookup",
+    "expected_entities": ["Clearwater", "Sushi", "Restaurant", "Ken Sushi & Asian Bistro", "4.5 stars", "385 reviews"]
+  },
+  {
+    "id": 3,
+    "question": "Find the top 3 pizza places in Saint Petersburg based on customer reviews.",
+    "answer": "Cali - Saint Petersburg, Pizza Box, and Paul'S Chicago Pizza are the highest rated pizza places in Sain Petersburg with 673, 297, and 189 reviews respectively. One cusotmer mentions that Cali - Saint Petersburg is 'consistently excellent. good quality, fresh food, well prepared.'",
+    "type": "aggregation",
+    "expected_entities": ["Saint Petersburg", "Pizza", "Restaurant"]
+  },
+  {
+    "id": 4,
+    "question": "What are the best brunch spots in Brandon, Florida?",
+    "answer": "Hole In One Donuts - Brandon (5 stars and 85 reviews), Lc'S Cafe & Supper Club (5 stars and 75 reviews), The Wooden Spoon Diner (4.5 stars and 184 reviews), are all highly rated brunch spots in Brandon, Florida.",
+    "type": "lookup",
+    "expected_entities": ["Brandon", "Brunch", "Hole In One Donuts", "Lc'S Cafe & Supper Club", "The Wooden Spoon Diner"]
+  },
+  {
+    "id": 5,
+    "question": "Which pizza restaurants in Clearwater have more than 500 reviews?",
+    "answer": "Cristino'S Coal Oven Pizza in Clearwater, Florida has 936 reviews and is rated highly at 4.5 stars.",
+    "type": "reasoning",
+    "expected_entities": ["Clearwater", "Pizza", "Cristino'S Coal Oven Pizza", "936 reviews"]
+  },
+  {
+    "id": 6,
+    "question": "Where can I find the best Italian restaurants in Largo?",
+    "answer": "Pie12 Napoletana Coal Fired Pizzeria is the highest rated Italian restaurant in Largo with 5 stars and 80 reviews. Anthony'S Deli Warehouse and Da Pollani'S are great Italian options in Largo, FLorida",
+    "type": "lookup",
+    "expected_entities": ["Largo", "Italian", "Pie12 Napoletana Coal Fired Pizzeria", "5 stars"]
+  },
+  {
+    "id": 7,
+    "question": "Which cities in Florida have the most highly-rated cafes?",
+    "answer": "St. Pete Beach, Tampa, and Saint Petersburg have the highest rated cafes in Florida which includes Cafe Soleil in St. Pete Beach (5 stars and 468 reviews), Sulphur Springs Sandwiches Shop in Tampa (5 stars and 336 reviews), and German Knodle in Saint Petersburg (5 stars and 193 reviews).",
+    "type": "aggregation",
+    "expected_entities": ["St. Pete Beach","Tampa", "Saint Petersburg", "Cafe", "City", "5 stars", "Cafe Soleil"]
+  },
+  {
+    "id": 8,
+    "question": "What are the best sandwich shops in Palm Harbor, Florida?",
+    "answer": "Rocky Mountain Subs (5 stars and 92 reviews), Piper'S Scratch Pizza Shop (5 stars and 51 reviews), and Fat Jaxs Sandwich Shop (5 stars and 6 reviews) are the highest rated sandwich shops in Palm Harbor",
+    "type": "lookup",
+    "expected_entities": ["Palm Harbor", "Sandwich", "Rocky Mountain Subs", "5 stars"]
+  },
+  {
+    "id": 9,
+    "question": "Which Mexican restaurants in Tampa are open late?",
+    "answer": "Los Tacos Mariachis and Green Lemon are highly rated resturants in Tampa open till 11 PM on most days. Los Tacos Mariachis are open till 11 PM on Tuesday, Friday, Saturday, Sunday. Green Lemon is open till 11 PM adn 10Pm on alternating days",
+    "type": "reasoning",
+    "expected_entities": ["Tampa", "Mexican", "11 PM", "Late"]
+  },
+  {
+    "id": 10,
+    "question": "List the best burger restaurants in Clearwater.",
+    "answer": "Pearly'S Beach Eats serves burgers and is highly rated with 4.5 stars and 864 reviews. Sandbar and Ryan'S Island Cafe are also great options both with 4.5 stars.",
+    "type": "lookup",
+    "expected_entities": ["Clearwater", "Burgers", "Pearly'S Beach Eats"]
+  },
+
+
+  {
+    "id": 11,
+    "question": "Which Chinese restaurants in San Francisco have Michelin stars?",
+    "answer": ["Mister Jiu’s", "Eight Tables by George Chen"],
+    "type": "reasoning",
+    "expected_entities": ["San Francisco", "Chinese", "Restaurant"]
+  },
+  {
+    "id": 12,
+    "question": "What are the best dessert shops in Las Vegas?",
+    "answer": ["Milk Bar Las Vegas", "Carlo’s Bakery", "Jean Philippe Patisserie"],
+    "type": "lookup",
+    "expected_entities": ["Las Vegas", "Dessert", "Shop"]
+  },
+  {
+    "id": 13,
+    "question": "Which city has more top-rated breweries: Denver or Portland?",
+    "answer": "Portland",
+    "type": "comparison",
+    "expected_entities": ["Denver", "Portland", "Brewery"]
+  },
+  {
+    "id": 14,
+    "question": "Find the top-rated burger places in Miami.",
+    "answer": ["Kush", "LoKal", "BurgerFi"],
+    "type": "lookup",
+    "expected_entities": ["Miami", "Burger", "Restaurant"]
+  },
+  {
+    "id": 15,
+    "question": "Which restaurants in Nashville serve both barbecue and live music?",
+    "answer": ["Jack’s Bar-B-Que", "Peg Leg Porker"],
+    "type": "reasoning",
+    "expected_entities": ["Nashville", "Barbecue", "Live Music", "Restaurant"]
+  },
+  {
+    "id": 16,
+    "question": "What are the top ramen places in San Diego?",
+    "answer": ["Tajima Ramen", "Menya Ultra", "Underbelly"],
+    "type": "lookup",
+    "expected_entities": ["San Diego", "Ramen", "Restaurant"]
+  },
+  {
+    "id": 17,
+    "question": "Which neighborhoods in New York have the most popular Mexican restaurants?",
+    "answer": ["East Village", "Williamsburg", "Harlem"],
+    "type": "aggregation",
+    "expected_entities": ["New York City", "Mexican", "Neighborhood"]
+  },
+  {
+    "id": 18,
+    "question": "What are the best bakeries in Boston?",
+    "answer": ["Flour Bakery + Café", "Mike’s Pastry", "Modern Pastry"],
+    "type": "lookup",
+    "expected_entities": ["Boston", "Bakery"]
+  },
+  {
+    "id": 19,
+    "question": "Find the highest-rated Indian restaurants in Seattle with over 200 reviews.",
+    "answer": ["Nirmal’s", "Taste of India"],
+    "type": "reasoning",
+    "expected_entities": ["Seattle", "Indian", "Restaurant"]
+  },
+  {
+    "id": 20,
+    "question": "Which restaurants in Chicago serve deep-dish pizza and have at least 4.5 stars?",
+    "answer": ["Lou Malnati’s Pizzeria", "Giordano’s"],
+    "type": "reasoning",
+    "expected_entities": ["Chicago", "Pizza", "Restaurant"]
+  },
+  {
+    "id": 21,
+    "question": "Where can I find the best vegan bakeries in Los Angeles?",
+    "answer": ["Just What I Kneaded", "Erin McKenna’s Bakery LA"],
+    "type": "lookup",
+    "expected_entities": ["Los Angeles", "Vegan", "Bakery"]
+  },
+  {
+    "id": 22,
+    "question": "Which state has the most highly-rated barbecue restaurants overall?",
+    "answer": "Texas",
+    "type": "aggregation",
+    "expected_entities": ["State", "Barbecue", "Restaurant"]
+  },
+  {
+    "id": 23,
+    "question": "List the best breakfast spots in Denver.",
+    "answer": ["Snooze, an A.M. Eatery", "Denver Biscuit Company", "Jelly Café"],
+    "type": "lookup",
+    "expected_entities": ["Denver", "Breakfast", "Restaurant"]
+  },
+  {
+    "id": 24,
+    "question": "Which restaurants in San Francisco have both vegan and gluten-free options?",
+    "answer": ["Shizen Vegan Sushi Bar & Izakaya", "Gracias Madre"],
+    "type": "reasoning",
+    "expected_entities": ["San Francisco", "Vegan", "Gluten-Free", "Restaurant"]
+  },
+  {
+    "id": 25,
+    "question": "Find the most popular steakhouses in Las Vegas.",
+    "answer": ["SW Steakhouse", "Bazaar Meat by José Andrés"],
+    "type": "lookup",
+    "expected_entities": ["Las Vegas", "Steakhouse"]
+  },
+  {
+    "id": 26,
+    "question": "Which restaurants in Austin serve tacos and have live music?",
+    "answer": ["Torchy’s Tacos", "Guero’s Taco Bar"],
+    "type": "reasoning",
+    "expected_entities": ["Austin", "Tacos", "Live Music", "Restaurant"]
+  },
+  {
+    "id": 27,
+    "question": "What are the best seafood restaurants in Miami with ocean views?",
+    "answer": ["Joe’s Stone Crab", "Smith & Wollensky Miami Beach"],
+    "type": "reasoning",
+    "expected_entities": ["Miami", "Seafood", "Ocean View", "Restaurant"]
+  },
+  {
+    "id": 28,
+    "question": "Which breweries in Portland also serve food?",
+    "answer": ["Deschutes Brewery Portland Public House", "Breakside Brewery"],
+    "type": "reasoning",
+    "expected_entities": ["Portland", "Brewery", "Food"]
+  },
+  {
+    "id": 29,
+    "question": "Which restaurants in Houston are most popular for Tex-Mex cuisine?",
+    "answer": ["El Tiempo Cantina", "Ninfa’s on Navigation"],
+    "type": "lookup",
+    "expected_entities": ["Houston", "Tex-Mex", "Restaurant"]
+  },
+  {
+    "id": 30,
+    "question": "Find the best dessert spots in Chicago with at least 4-star ratings.",
+    "answer": ["Mindy’s Bakery", "Firecakes Donuts"],
+    "type": "reasoning",
+    "expected_entities": ["Chicago", "Dessert", "Restaurant"]
+  }
+]
