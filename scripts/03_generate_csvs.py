@@ -3,18 +3,6 @@ import pandas as pd
 import json
 import uuid
 
-"""
-def clean_embedding(arr):
-    if arr is None:
-        return ""
-    if isinstance(arr, list):
-        return ";".join(str(float(x)) for x in arr)
-    # If stored as numpy-text string: "[1.0 2.0 ...]"
-    s = str(arr).replace("[", "").replace("]", "").replace("\n", " ")
-    numbers = [x for x in s.split(" ") if x.strip() != ""]
-    return ";".join(numbers)
-"""
-
 
 def import_data():
     restaurant = pd.read_parquet("data/processed/final_restaurants_FL.parquet")
@@ -33,10 +21,7 @@ def import_data():
 
     review = review.merge(review_embeddings, on="review_id", how="left")
     print("Embeddings Merged...")
-    #    review["embedding"] = review["embedding"].apply(clean_embedding) commented out since function no longer in use
-    #    review["embedding"] = review["embedding"].apply(
-    #        lambda arr: "[" + ",".join(str(x) for x in arr) + "]"
-    #    )
+
     review["embedding"] = review["embedding"].apply(lambda x: ";".join(map(str, x)))
     print("Embeddings Cleaned...")
 
