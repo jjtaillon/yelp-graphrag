@@ -3,7 +3,7 @@ import pandas as pd
 import json
 import uuid
 
-
+"""
 def clean_embedding(arr):
     if arr is None:
         return ""
@@ -13,6 +13,7 @@ def clean_embedding(arr):
     s = str(arr).replace("[", "").replace("]", "").replace("\n", " ")
     numbers = [x for x in s.split(" ") if x.strip() != ""]
     return ";".join(numbers)
+"""
 
 
 def import_data():
@@ -32,8 +33,11 @@ def import_data():
 
     review = review.merge(review_embeddings, on="review_id", how="left")
     print("Embeddings Merged...")
-#    review["embedding"] = review["embedding"].apply(clean_embedding)
-#    print("Embeddings Cleaned...")
+    # review["embedding"] = review["embedding"].apply(clean_embedding) commented out since function no longer in use
+    review["embedding"] = review["embedding"].apply(
+        lambda arr: "[" + ",".join(str(x) for x in arr) + "]"
+    )
+    print("Embeddings Cleaned...")
 
     return restaurant, review
 
@@ -62,6 +66,8 @@ def nodes_edges(restaurant, review):
             "date": "date:datetime",
             "text_len": "text_len:int",
             "embedding": "embedding:float[]",
+            "text": "text:string",
+            "text_tip": "text_tip:string",
         }
     )
     node_review[":LABEL"] = "Review"
@@ -156,6 +162,21 @@ def nodes_edges(restaurant, review):
             "stars": "stars:float",
             "review_count": "review_count:int",
             "is_open": "is_open:boolean",
+            "name": "name:string",
+            "hours": "hours:string",
+            "alcohol": "alcohol:string",
+            "best_nights": "best_nights:string",
+            "accepts_credit_cards": "accepts_credit_cards:string",
+            "business_parking": "business_parking:string",
+            "dietary_restrictions": "dietary_restrictions:string",
+            "dogs_allowed": "dogs_allowed:string",
+            "drive_thru": "drive_thru:string",
+            "good_for_dancing": "good_for_dancing:string",
+            "good_for_kids": "good_for_kids:string",
+            "happy_hour": "happy_hour:string",
+            "outdoor_seating": "outdoor_seating:string",
+            "restaurants_reservations": "restaurants_reservations:string",
+            "wifi": "wifi:string",
         }
     )
     node_restaurant[":LABEL"] = "Restaurant"
