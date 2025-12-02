@@ -160,7 +160,7 @@ def nodes_edges(restaurant, review):
         columns={
             "business_id": "restaurant_id:ID(Restaurant-ID)",
             "stars": "stars:float",
-            "review_count": "review_count:int",
+            "review_count": "review_count:float",
             "is_open": "is_open:boolean",
             "name": "name:string",
             "hours": "hours:string",
