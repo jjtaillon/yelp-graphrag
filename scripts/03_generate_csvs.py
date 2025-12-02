@@ -39,6 +39,9 @@ def import_data():
     )
     print("Embeddings Cleaned...")
 
+    review["date"] = pd.to_datetime(review["date"]).dt.strftime("%Y-%m-%dT%H:%M:%S")
+    print("Date Formatted...")
+
     return restaurant, review
 
 
