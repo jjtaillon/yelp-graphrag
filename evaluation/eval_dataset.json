@@ -69,113 +69,113 @@
     "type": "lookup",
     "expected_entities": ["Clearwater", "Burgers", "Pearly'S Beach Eats"]
   },
-
-
   {
     "id": 11,
-    "question": "Which Chinese restaurants in San Francisco have Michelin stars?",
-    "answer": ["Mister Jiu’s", "Eight Tables by George Chen"],
+    "question": "Which restaurants in Tampa have Michelin stars?",
+    "answer": "Restaurants in Tampa that have Michelin stars include Noble Rice, Restaurant Bt, Rooster & The Till, Jotoro Kitchen & Tequila Bar, and Edison: Food+Drink Lab",
     "type": "reasoning",
-    "expected_entities": ["San Francisco", "Chinese", "Restaurant"]
+    "expected_entities": ["Tampa", "Michelin stars", "Noble Rice", "Restaurant Bt", "Rooster & The Till", "Jotoro Kitchen & Tequila Bar", "Edison: Food+Drink Lab"]
   },
   {
     "id": 12,
-    "question": "What are the best dessert shops in Las Vegas?",
-    "answer": ["Milk Bar Las Vegas", "Carlo’s Bakery", "Jean Philippe Patisserie"],
+    "question": "What are the best steakhouses in Largo?",
+    "answer": "Roosterfish Grill and Sushi Spot / Hibachi are highly rated steakhouses in Largo with 4 stars and over 200 reviews.",
     "type": "lookup",
-    "expected_entities": ["Las Vegas", "Dessert", "Shop"]
+    "expected_entities": ["Steakhouse", "Roosterfish Grill", "Sushi Spot / Hibachi"]
   },
   {
     "id": 13,
-    "question": "Which city has more top-rated breweries: Denver or Portland?",
-    "answer": "Portland",
+    "question": "Which resturants have a full bar and happy hour in Clearwater Beach",
+    "answer": "The Bait House Tackle & Tavern (4.5 stars and 651 reviews) and Sea-Guini (4.5 stars and 417 reviews) are the highest rated restaurants with full bar and happy hour in Clearwater beach.",
     "type": "comparison",
-    "expected_entities": ["Denver", "Portland", "Brewery"]
+    "expected_entities": ["Full bar", "Happy hour", "The Bait House Tackle & Tavern", "Sea-Guini"]
   },
   {
     "id": 14,
-    "question": "Find the top-rated burger places in Miami.",
-    "answer": ["Kush", "LoKal", "BurgerFi"],
+    "question": "Find the best burger place in Lutz.",
+    "answer": "Ford'S Garage is the best burger place in Lutz, Florida with 4 stars rating and 507 reviews.",
     "type": "lookup",
-    "expected_entities": ["Miami", "Burger", "Restaurant"]
+    "expected_entities": ["Lutz", "Burger", "Ford'S Garage"]
   },
   {
     "id": 15,
-    "question": "Which restaurants in Nashville serve both barbecue and live music?",
-    "answer": ["Jack’s Bar-B-Que", "Peg Leg Porker"],
+    "question": "Which restaurants in Hudson, Florida allow dogs and have outdoor seating?",
+    "answer": "restaurants in Hudson that allow dogs and have outdoor seating include Hudson Beach Ice Cream Parlor, Roger'S Chicago Hotdogs, and Kickin Wingz.",
     "type": "reasoning",
-    "expected_entities": ["Nashville", "Barbecue", "Live Music", "Restaurant"]
+    "expected_entities": ["Hudson Beach Ice Cream Parlor", "Roger'S Chicago Hotdogs", "Kickin Wingz", "Dogs allowed", "Outdoor seating"]
   },
   {
     "id": 16,
-    "question": "What are the top ramen places in San Diego?",
-    "answer": ["Tajima Ramen", "Menya Ultra", "Underbelly"],
+    "question": "What is the best restaurant for dancing in Tarpon Springs?",
+    "answer": "Whiskey Wings is the highest rated open restaurant in Tarpon Springs that is good for dancing.",
     "type": "lookup",
-    "expected_entities": ["San Diego", "Ramen", "Restaurant"]
+    "expected_entities": ["Tarpon Springs", "Whiskey Wings", "Dancing"]
   },
   {
     "id": 17,
-    "question": "Which neighborhoods in New York have the most popular Mexican restaurants?",
-    "answer": ["East Village", "Williamsburg", "Harlem"],
+    "question": "Which city has the highest rated Vietnamese restaurant in Florida?",
+    "answer": "Poké Island Plus is the highest rated Vietnamese restaurant in Oldsmar, FL and Fuzion Spice is the highest rated Vietnamese restaurant in Tampa. Both have 5 stars.",
     "type": "aggregation",
-    "expected_entities": ["New York City", "Mexican", "Neighborhood"]
+    "expected_entities": ["Poké Island Plus", "Fuzion Spice", "Oldsmar", "Tampa"]
   },
   {
     "id": 18,
-    "question": "What are the best bakeries in Boston?",
-    "answer": ["Flour Bakery + Café", "Mike’s Pastry", "Modern Pastry"],
+    "question": "What are the best restuants for kids in Seminole?",
+    "answer": "Savanh Of Laos and Barracuda Deli Cafe are the highest rated restaurants in Seminole with 5 stars that are good for kids.",
     "type": "lookup",
-    "expected_entities": ["Boston", "Bakery"]
+    "expected_entities": ["Seminole", "Kids", "Barracuda Deli Cafe", "Savanh Of Laos"]
   },
   {
     "id": 19,
-    "question": "Find the highest-rated Indian restaurants in Seattle with over 200 reviews.",
-    "answer": ["Nirmal’s", "Taste of India"],
+    "question": "Find the highest-rated Chinese restaurants in Tampa with over 500 reviews.",
+    "answer": "Yummy House China Bistro is the highest rated Chinese restaurant in Tampa with over 500 reviews. It has 815 reviews and has a 4 stars rating.",
     "type": "reasoning",
-    "expected_entities": ["Seattle", "Indian", "Restaurant"]
+    "expected_entities": ["Chinese", "Tampa", "Yummy House China Bistro", "500", "815"]
   },
   {
     "id": 20,
-    "question": "Which restaurants in Chicago serve deep-dish pizza and have at least 4.5 stars?",
-    "answer": ["Lou Malnati’s Pizzeria", "Giordano’s"],
+    "question": "Are there any fast food restaurants in St. Pete Beach?",
+    "answer": "There is an Ihop in St. Pete Beach for fast food with a 3.5 stars rating and 55 reviews.",
     "type": "reasoning",
-    "expected_entities": ["Chicago", "Pizza", "Restaurant"]
+    "expected_entities": ["Fast food", "St. Pete Beach", "Ihop"]
   },
   {
     "id": 21,
-    "question": "Where can I find the best vegan bakeries in Los Angeles?",
-    "answer": ["Just What I Kneaded", "Erin McKenna’s Bakery LA"],
+    "question": "Are there any restaurants with a drive thru in Dunedin?",
+    "answer": "Ohana Cafe is the highest rated restaurant in Dunedin that has drive thru with a 4.5 star rating and 260 reviews. Dairy Queen Grill & Chill, Jimmy John'S, and multiple Mcdonald'S locations also have a drive thru",
     "type": "lookup",
-    "expected_entities": ["Los Angeles", "Vegan", "Bakery"]
+    "expected_entities": ["Dunedin", "Drive thru", "Ohana Cafe", "Dairy Queen Grill & Chill", "Jimmy John'S", "Mcdonald'S"]
   },
   {
     "id": 22,
-    "question": "Which state has the most highly-rated barbecue restaurants overall?",
-    "answer": "Texas",
+    "question": "Best restaurants with free wifi and are good for kids in Pinellas Park.",
+    "answer": "Da Sesto Italiano Ristorante E Vino (4.5 stars and 523 reviews), Pho Kien Giang (4.5 stars and 407 reviews), and Kao Thai Kitchen (4.5 stars and 149 reviews) are the three highest rated restaurants in Pinellas Park with free wifi and are good for kids.",
     "type": "aggregation",
-    "expected_entities": ["State", "Barbecue", "Restaurant"]
+    "expected_entities": ["Pinellas Park", "Free wifi", "Kids", "Pho Kien Giang", "Kao Thai Kitchen", "Da Sesto Italiano Ristorante E Vino"]
   },
   {
     "id": 23,
-    "question": "List the best breakfast spots in Denver.",
-    "answer": ["Snooze, an A.M. Eatery", "Denver Biscuit Company", "Jelly Café"],
+    "question": "What Restaurants in Spring Hill have beer and wine?",
+    "answer": "Weeki Wachee Candy (4.5 stars and 36 reviews) and Thai Hot Spot (4.5 stars and 26 reviews) are the highest rated restaurants in Spring Hill that serve beer and wine",
     "type": "lookup",
-    "expected_entities": ["Denver", "Breakfast", "Restaurant"]
+    "expected_entities": ["Spring Hill", "Beer and wine", "Weeki Wachee Candy", "Thai Hot Spot"]
   },
   {
     "id": 24,
-    "question": "Which restaurants in San Francisco have both vegan and gluten-free options?",
-    "answer": ["Shizen Vegan Sushi Bar & Izakaya", "Gracias Madre"],
+    "question": "Which restaurants in Brandon, allow reservations and have outdoor seating?",
+    "answer": "German Bistro 2 is the highest rated restaurant in Largo with 5 stars and 301 reviews that allows reservations and has outdoor seating. The Haus Coffee Shop and Latin Bowl Restaurant-Largo are also good options with 4.5 star ratings.",
     "type": "reasoning",
-    "expected_entities": ["San Francisco", "Vegan", "Gluten-Free", "Restaurant"]
+    "expected_entities": ["Largo", "Reservation", "Outdoor seating", "German Bistro 2"]
   },
   {
     "id": 25,
-    "question": "Find the most popular steakhouses in Las Vegas.",
-    "answer": ["SW Steakhouse", "Bazaar Meat by José Andrés"],
+    "question": "Which city has the highest rated soul food restaurant?",
+    "answer": "Tampa has the highest rated restaurant serving soul food with 5 stars and 24 reviews, called Fat Beet Farm. Riverview has the highest rated restaurant based on number of reviews with 4.5 stars and 606 reviews, called Fred'S Market.",
     "type": "lookup",
-    "expected_entities": ["Las Vegas", "Steakhouse"]
+    "expected_entities": ["Soul food", "Tampa", "Fat Beet Farm", "Riverview", "Fred'S Market"]
   },
+
+  
   {
     "id": 26,
     "question": "Which restaurants in Austin serve tacos and have live music?",
