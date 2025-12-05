@@ -8,8 +8,7 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 from utils import (
     conditional_edges_for_orchestrator, 
     orchestrator_system_prompt, 
-    retriever_system_prompt, 
-    synthesizer_system_prompt
+    retriever_system_prompt
 )
 from typing import Sequence, List
 from langchain.tools import tool
@@ -46,33 +45,36 @@ def clarify_user_query(clarification_msg: str) -> str:
 # │                  HELPER METHODS               │
 # └───────────────────────────────────────────────┘
 def print_new_messages(messages: Sequence[BaseMessage], num_new_messages):
-    """
-    TODO:
+   """
+   TODO:
 
-    Args:
-        messages (Sequence[BaseMessage]): _description_
-        num_new_messages (_type_): _description_
-    """
+   Args:
+      messages (Sequence[BaseMessage]): _description_
+      num_new_messages (_type_): _description_
+   """
+   for msg in messages[-num_new_messages:]:
 
-    for msg in messages[-num_new_messages:]:
+      # If Message is instance of AIMessage
+      if isinstance(msg, AIMessage):
 
-        # If Message is instance of AIMessage
-        if isinstance(msg, AIMessage):
+         # If AIMessage shows tool_calls attr
+         if hasattr(msg, 'tool_calls') and len(msg.tool_calls) != 0:
+               
+            # Log each tool call details
+            for tool_call in msg.tool_calls:
+               print(f"AI: Invoking Tool <{tool_call['name']}> with args: {tool_call['args']}\n")
 
-            # If AIMessage shows tool_calls attr
-            if hasattr(msg, 'tool_calls') and len(msg.tool_calls) != 0:
-                
-                # Log each tool call details
-                for tool_call in msg.tool_calls:
-                    print(f"AI: Invoking Tool <{tool_call['name']}> with args: {tool_call['args']}\n")
+         # No tool calling, so print AIMessage.content directly
+         else:
+            msg_content_list = msg.content
+            for msg_content in msg_content_list:
+               if 'type' in msg_content and msg_content['type'] == 'text':
+                  print(f"AI: {msg_content['text']}\n")
 
-            # No tool calling, so print AIMessage.content directly
-            else:
-                print(f"AI: {msg.content}\n")
 
-        # If Message is instance of ToolMessage
-        elif isinstance(msg, ToolMessage):
-            print(f"Tool <{msg.name}> returned: {msg.content}\n")
+      # If Message is instance of ToolMessage
+      elif isinstance(msg, ToolMessage):
+         print(f"Tool <{msg.name}> returned: {msg.content}\n")
 
 
 # ┌───────────────────────────────────────────────┐
@@ -99,6 +101,8 @@ async def main():
       if tool.name != 'write_neo4j_cypher':
          filtered_neo4j_tools.append(tool)
 
+   # TODO: Invoke the schema tool and hardcode the schema in the retriever agent's system prompt
+
    # Init Orchestrator Agent
    orchestrator_llm = ChatGoogleGenerativeAI(
       model = "gemini-2.5-flash"
@@ -118,16 +122,6 @@ async def main():
       tools = filtered_neo4j_tools,
       system_prompt = retriever_system_prompt 
    )
-
-   # # Init Synthesizer Agent
-   # synthesizer_llm = ChatGoogleGenerativeAI(
-   #    model = "gemini-2.5-pro"
-   # )
-   # synthesizer_agent = create_agent(
-   #    model = synthesizer_llm,
-   #    tools = [],
-   #    system_prompt = synthesizer_system_prompt 
-   # )
 
 
    # ┌───────────────────────────────────────────────┐
