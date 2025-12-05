@@ -173,5 +173,19 @@
     "answer": "Tampa has the highest rated restaurant serving soul food with 5 stars and 24 reviews, called Fat Beet Farm. Riverview has the highest rated restaurant based on number of reviews with 4.5 stars and 606 reviews, called Fred'S Market.",
     "type": "lookup",
     "expected_entities": ["Soul food", "Tampa", "Fat Beet Farm", "Riverview", "Fred'S Market"]
+  },
+  {
+    "id": 26,
+    "question": "Find the most popular Category of restaruants in Seminole city?",
+    "answer": "The most popular category is Food with 29 restaurants with 3.29 average stars and a total reviews of 939",
+    "type": "aggregation",
+    "expected_entities": ["Food", "3.29", "29", "9.39"]
+  },
+  {
+    "id": 27,
+    "question": "Can you give me a restaurant that has Mediterranean food and serves crem bru le cheesecake dessert in the city of Treasure Island?",
+    "answer": "The restaurant called The Pearl in Treasure Island serves creme brulee cheesecake dessert.",
+    "type": "lookup",
+    "expected_entities": ["The Pearl"]
   }
 ]
