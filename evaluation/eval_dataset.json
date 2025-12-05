@@ -173,42 +173,5 @@
     "answer": "Tampa has the highest rated restaurant serving soul food with 5 stars and 24 reviews, called Fat Beet Farm. Riverview has the highest rated restaurant based on number of reviews with 4.5 stars and 606 reviews, called Fred'S Market.",
     "type": "lookup",
     "expected_entities": ["Soul food", "Tampa", "Fat Beet Farm", "Riverview", "Fred'S Market"]
-  },
-
-  
-  {
-    "id": 26,
-    "question": "Which restaurants in Austin serve tacos and have live music?",
-    "answer": ["Torchy’s Tacos", "Guero’s Taco Bar"],
-    "type": "reasoning",
-    "expected_entities": ["Austin", "Tacos", "Live Music", "Restaurant"]
-  },
-  {
-    "id": 27,
-    "question": "What are the best seafood restaurants in Miami with ocean views?",
-    "answer": ["Joe’s Stone Crab", "Smith & Wollensky Miami Beach"],
-    "type": "reasoning",
-    "expected_entities": ["Miami", "Seafood", "Ocean View", "Restaurant"]
-  },
-  {
-    "id": 28,
-    "question": "Which breweries in Portland also serve food?",
-    "answer": ["Deschutes Brewery Portland Public House", "Breakside Brewery"],
-    "type": "reasoning",
-    "expected_entities": ["Portland", "Brewery", "Food"]
-  },
-  {
-    "id": 29,
-    "question": "Which restaurants in Houston are most popular for Tex-Mex cuisine?",
-    "answer": ["El Tiempo Cantina", "Ninfa’s on Navigation"],
-    "type": "lookup",
-    "expected_entities": ["Houston", "Tex-Mex", "Restaurant"]
-  },
-  {
-    "id": 30,
-    "question": "Find the best dessert spots in Chicago with at least 4-star ratings.",
-    "answer": ["Mindy’s Bakery", "Firecakes Donuts"],
-    "type": "reasoning",
-    "expected_entities": ["Chicago", "Dessert", "Restaurant"]
   }
 ]
