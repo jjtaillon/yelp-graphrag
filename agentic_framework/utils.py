@@ -38,8 +38,9 @@ You have access to following tools from the mcp-neo4j-cypher server:
 1. "get_neo4j_schema" : View the graph schema
 2. "read_neo4j_cypher" : Execute Cypher query to read data from the Neo4j Knowledege Graph database.
 
-You might sometimes get errors from query executions, so you have to change your query and re-execute 
-them until you get a successful response.
+Use the "get_neo4j_schema" tool and learn the schema of the neo4j knowledge graph first before answering any query.
+
+If you get errors or empty responses from "read_neo4j_cypher" tool based query executions, please change your query and try again.
 """
 
 synthesizer_system_prompt = """
