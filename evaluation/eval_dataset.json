@@ -16,7 +16,7 @@
   {
     "id": 3,
     "question": "Find the top 3 pizza places in Saint Petersburg based on customer reviews.",
-    "answer": "Cali - Saint Petersburg, Pizza Box, and Paul'S Chicago Pizza are the highest rated pizza places in Sain Petersburg with 673, 297, and 189 reviews respectively. One cusotmer mentions that Cali - Saint Petersburg is 'consistently excellent. good quality, fresh food, well prepared.'",
+    "answer": "Cali - Saint Petersburg, Pizza Box, and Paul'S Chicago Pizza are the highest rated pizza places in Saint Petersburg with 673, 297, and 189 reviews respectively. One cusotmer mentions that Cali - Saint Petersburg is 'consistently excellent. good quality, fresh food, well prepared.'",
     "type": "aggregation",
     "expected_entities": ["Saint Petersburg", "Pizza", "Restaurant"]
   },
