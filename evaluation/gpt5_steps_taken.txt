@@ -1,0 +1,13 @@
+Steps Taken
+
+Planned: Created a short todo plan using manage_todo_list to track work items (load rubric, load dataset, evaluate, write outputs).
+Loaded rubric: Opened eval_rubric.py and extracted the rubric and evaluation_prompt to use as scoring guidance.
+Loaded dataset: Read eval_dataset_predict.json to get questions, ground-truth answers, expected entities, and vscode_generated_answer fields.
+Ran scoring script: Executed a Python snippet (via the workspace Python runner) that:
+Normalized text and matched expected entities for Entity Recall.
+Checked presence of primary entity plus star/review numeric facts for Factual Accuracy.
+Detected quoted text and review-related keywords for Review Enrichment.
+Heuristically measured extra capitalized entities vs. expected/ground-truth for Faithfulness.
+Saved results: Wrote the per-item evaluation JSON (25 entries) to vscode_gpt5_outputs.json.
+Updated tracking: Marked all todo items as completed with manage_todo_list.
+Offered follow-ups: Noted options to re-run with stricter heuristics or perform manual spot-checks (available if you want them).

@@ -39,11 +39,15 @@ INPUT DATA:
 1. Question: {question}
 2. Ground Truth Answer: {answer}
 3. Expected Entities: {expected_entities}
-4. Generated Answer: {generated_answer}
+4. VSCode Generated Answer: {vscode_generated_answer}
+5. GraphRAG Generated Answer: {graphrag_generated_answer}
+6. SimpleRAG Generated Answer: {simplerag_generated_answer}
 
 
 OUTPUT FORMAT (JSON ONLY):
 {
+  "Question": {question},
+  "Model": {"generation method"} 
   "scores": {
     "factual_accuracy": 5,
     "entity_recall": 5,

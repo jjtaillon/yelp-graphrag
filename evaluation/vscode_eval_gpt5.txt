@@ -1,25 +1,13 @@
-You are a RAG Evaluation Judge. 
-Your task is to evaluate a "Generated Answer" against a "Ground Truth" and a list of "Expected Entities".
+You are a RAG model evaluation judge.
+You will use two files to complete your task.
+The first is found here: evaluation/eval_rubric.py
+This contains the rubric you will use to grade, and the evaluation prompt you should follow for each iteration
 
-Find the data here evaluation/eval_dataset_predict.json
-For each question, evalute the generated answer and produce metrics in the output format provided.
-You should be creating outputs for all 25 evaluation questions
+You will access the file: evaluation/eval_dataset_predict.json
+This file contains the fields described in the evalution prompt
+Grade all three of the generated answers based on the rubric and follow the output format described for producing outputs.
+You should write those outputs here: evaluation/vscode_gpt5_outputs.json
 
-INPUT DATA:
-1. Question: {question}
-2. Ground Truth Answer: {answer}
-3. Expected Entities: {expected_entities}
-4. Generated Answer: {generated_answer}
-
-Write the output here: evaluation/vscode_gpt5_outputs.json
-
-OUTPUT FORMAT (JSON ONLY):
-{
-  "scores": {
-    "factual_accuracy": 5,
-    "entity_recall": 5,
-    "review_enrichment": 5,
-    "faithfulness": 5
-  },
-  "reasoning": "Brief explanation of why these scores were given."
-}
+*Important Note*
+At this point the fields: graphrag_generated_answer and simplerag_generated_answer do not have generated answers.
+They should be ignored and only produce evaluation metrics for the vscode_generated_answer field

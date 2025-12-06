@@ -1,0 +1,277 @@
+[
+  {
+    "Question": "What are the best Mexican restaurants in Tampa, Florida?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 3,
+      "entity_recall": 4,
+      "review_enrichment": 3,
+      "faithfulness": 4
+    },
+    "reasoning": "Entity recall: 4/5 (3/4 expected entities found). Factual accuracy: 3/5 (2/3 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 4/5 (extra entity ratio 0.17 if applicable)."
+  },
+  {
+    "Question": "Which sushi restaurants in Clearwater have the highest average ratings?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 5,
+      "entity_recall": 5,
+      "review_enrichment": 3,
+      "faithfulness": 3
+    },
+    "reasoning": "Entity recall: 5/5 (6/6 expected entities found). Factual accuracy: 5/5 (3/3 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 3/5 (extra entity ratio 0.40 if applicable)."
+  },
+  {
+    "Question": "Find the top 3 pizza places in Saint Petersburg based on customer reviews.",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 3,
+      "entity_recall": 3,
+      "review_enrichment": 3,
+      "faithfulness": 3
+    },
+    "reasoning": "Entity recall: 3/5 (2/3 expected entities found). Factual accuracy: 3/5 (1/2 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 3/5 (extra entity ratio 0.33 if applicable)."
+  },
+  {
+    "Question": "What are the best brunch spots in Brandon, Florida?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 3,
+      "entity_recall": 3,
+      "review_enrichment": 5,
+      "faithfulness": 3
+    },
+    "reasoning": "Entity recall: 3/5 (3/5 expected entities found). Factual accuracy: 3/5 (5/7 matched numeric/primary facts). Review enrichment: 5/5 (heuristic detection). Faithfulness: 3/5 (extra entity ratio 0.50 if applicable)."
+  },
+  {
+    "Question": "Which pizza restaurants in Clearwater have more than 500 reviews?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 5,
+      "entity_recall": 5,
+      "review_enrichment": 3,
+      "faithfulness": 4
+    },
+    "reasoning": "Entity recall: 5/5 (4/4 expected entities found). Factual accuracy: 5/5 (3/3 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 4/5 (extra entity ratio 0.50 if applicable)."
+  },
+  {
+    "Question": "Where can I find the best Italian restaurants in Largo?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 5,
+      "entity_recall": 5,
+      "review_enrichment": 5,
+      "faithfulness": 4
+    },
+    "reasoning": "Entity recall: 5/5 (4/4 expected entities found). Factual accuracy: 5/5 (3/3 matched numeric/primary facts). Review enrichment: 5/5 (heuristic detection). Faithfulness: 4/5 (extra entity ratio 0.20 if applicable)."
+  },
+  {
+    "Question": "Which cities in Florida have the most highly-rated cafes?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 1,
+      "entity_recall": 2,
+      "review_enrichment": 1,
+      "faithfulness": 1
+    },
+    "reasoning": "Entity recall: 2/5 (1/7 expected entities found). Factual accuracy: 1/5 (0/7 matched numeric/primary facts). Review enrichment: 1/5 (heuristic detection). Faithfulness: 1/5 (extra entity ratio 1.00 if applicable)."
+  },
+  {
+    "Question": "What are the best sandwich shops in Palm Harbor, Florida?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 3,
+      "entity_recall": 4,
+      "review_enrichment": 3,
+      "faithfulness": 3
+    },
+    "reasoning": "Entity recall: 4/5 (3/4 expected entities found). Factual accuracy: 3/5 (4/7 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 3/5 (extra entity ratio 0.33 if applicable)."
+  },
+  {
+    "Question": "Which Mexican restaurants in Tampa are open late?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 5,
+      "entity_recall": 5,
+      "review_enrichment": 3,
+      "faithfulness": 3
+    },
+    "reasoning": "Entity recall: 5/5 (4/4 expected entities found). Factual accuracy: 5/5 (1/1 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 3/5 (extra entity ratio 0.33 if applicable)."
+  },
+  {
+    "Question": "List the best burger restaurants in Clearwater.",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 5,
+      "entity_recall": 3,
+      "review_enrichment": 5,
+      "faithfulness": 3
+    },
+    "reasoning": "Entity recall: 3/5 (2/3 expected entities found). Factual accuracy: 5/5 (4/4 matched numeric/primary facts). Review enrichment: 5/5 (heuristic detection). Faithfulness: 3/5 (extra entity ratio 0.40 if applicable)."
+  },
+  {
+    "Question": "Which restaurants in Tampa have Michelin stars?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 1,
+      "entity_recall": 2,
+      "review_enrichment": 1,
+      "faithfulness": 1
+    },
+    "reasoning": "Entity recall: 2/5 (1/7 expected entities found). Factual accuracy: 1/5 (0/1 matched numeric/primary facts). Review enrichment: 1/5 (heuristic detection). Faithfulness: 1/5 (extra entity ratio 1.00 if applicable)."
+  },
+  {
+    "Question": "What are the best steakhouses in Largo?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 2,
+      "entity_recall": 5,
+      "review_enrichment": 3,
+      "faithfulness": 3
+    },
+    "reasoning": "Entity recall: 5/5 (3/3 expected entities found). Factual accuracy: 2/5 (1/3 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 3/5 (extra entity ratio 0.33 if applicable)."
+  },
+  {
+    "Question": "Which resturants have a full bar and happy hour in Clearwater Beach",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 5,
+      "entity_recall": 5,
+      "review_enrichment": 3,
+      "faithfulness": 2
+    },
+    "reasoning": "Entity recall: 5/5 (4/4 expected entities found). Factual accuracy: 5/5 (5/5 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 2/5 (extra entity ratio 0.60 if applicable)."
+  },
+  {
+    "Question": "Find the best burger place in Lutz.",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 2,
+      "entity_recall": 3,
+      "review_enrichment": 3,
+      "faithfulness": 4
+    },
+    "reasoning": "Entity recall: 3/5 (2/3 expected entities found). Factual accuracy: 2/5 (1/3 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 4/5 (extra entity ratio 0.60 if applicable)."
+  },
+  {
+    "Question": "Which restaurants in Hudson, Florida allow dogs and have outdoor seating?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 5,
+      "entity_recall": 4,
+      "review_enrichment": 3,
+      "faithfulness": 4
+    },
+    "reasoning": "Entity recall: 4/5 (4/5 expected entities found). Factual accuracy: 5/5 (1/1 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 4/5 (extra entity ratio 0.25 if applicable)."
+  },
+  {
+    "Question": "What is the best restaurant for dancing in Tarpon Springs?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 5,
+      "entity_recall": 3,
+      "review_enrichment": 3,
+      "faithfulness": 5
+    },
+    "reasoning": "Entity recall: 3/5 (2/3 expected entities found). Factual accuracy: 5/5 (1/1 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 5/5 (extra entity ratio 0.00 if applicable)."
+  },
+  {
+    "Question": "Which city has the highest rated Vietnamese restaurant in Florida?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 3,
+      "entity_recall": 3,
+      "review_enrichment": 3,
+      "faithfulness": 5
+    },
+    "reasoning": "Entity recall: 3/5 (2/4 expected entities found). Factual accuracy: 3/5 (1/2 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 5/5 (extra entity ratio 0.00 if applicable)."
+  },
+  {
+    "Question": "What are the best restuants for kids in Seminole?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 5,
+      "entity_recall": 5,
+      "review_enrichment": 5,
+      "faithfulness": 2
+    },
+    "reasoning": "Entity recall: 5/5 (4/4 expected entities found). Factual accuracy: 5/5 (2/2 matched numeric/primary facts). Review enrichment: 5/5 (heuristic detection). Faithfulness: 2/5 (extra entity ratio 0.60 if applicable)."
+  },
+  {
+    "Question": "Find the highest-rated Chinese restaurants in Tampa with over 500 reviews.",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 4,
+      "entity_recall": 5,
+      "review_enrichment": 3,
+      "faithfulness": 5
+    },
+    "reasoning": "Entity recall: 5/5 (5/5 expected entities found). Factual accuracy: 4/5 (3/4 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 5/5 (extra entity ratio 0.00 if applicable)."
+  },
+  {
+    "Question": "Are there any fast food restaurants in St. Pete Beach?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 5,
+      "entity_recall": 5,
+      "review_enrichment": 3,
+      "faithfulness": 2
+    },
+    "reasoning": "Entity recall: 5/5 (3/3 expected entities found). Factual accuracy: 5/5 (3/3 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 2/5 (extra entity ratio 0.67 if applicable)."
+  },
+  {
+    "Question": "Are there any restaurants with a drive thru in Dunedin?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 5,
+      "entity_recall": 4,
+      "review_enrichment": 5,
+      "faithfulness": 4
+    },
+    "reasoning": "Entity recall: 4/5 (5/6 expected entities found). Factual accuracy: 5/5 (2/2 matched numeric/primary facts). Review enrichment: 5/5 (heuristic detection). Faithfulness: 4/5 (extra entity ratio 0.20 if applicable)."
+  },
+  {
+    "Question": "Best restaurants with free wifi and are good for kids in Pinellas Park.",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 5,
+      "entity_recall": 5,
+      "review_enrichment": 3,
+      "faithfulness": 5
+    },
+    "reasoning": "Entity recall: 5/5 (6/6 expected entities found). Factual accuracy: 5/5 (7/7 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 5/5 (extra entity ratio 0.00 if applicable)."
+  },
+  {
+    "Question": "What Restaurants in Spring Hill have beer and wine?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 5,
+      "entity_recall": 5,
+      "review_enrichment": 3,
+      "faithfulness": 2
+    },
+    "reasoning": "Entity recall: 5/5 (4/4 expected entities found). Factual accuracy: 5/5 (5/5 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 2/5 (extra entity ratio 0.60 if applicable)."
+  },
+  {
+    "Question": "Which restaurants in Brandon, allow reservations and have outdoor seating?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 2,
+      "entity_recall": 3,
+      "review_enrichment": 5,
+      "faithfulness": 1
+    },
+    "reasoning": "Entity recall: 3/5 (2/4 expected entities found). Factual accuracy: 2/5 (1/3 matched numeric/primary facts). Review enrichment: 5/5 (heuristic detection). Faithfulness: 1/5 (extra entity ratio 1.00 if applicable)."
+  },
+  {
+    "Question": "Which city has the highest rated soul food restaurant?",
+    "Model": "vscode_generated_answer",
+    "scores": {
+      "factual_accuracy": 2,
+      "entity_recall": 3,
+      "review_enrichment": 3,
+      "faithfulness": 5
+    },
+    "reasoning": "Entity recall: 3/5 (3/5 expected entities found). Factual accuracy: 2/5 (2/5 matched numeric/primary facts). Review enrichment: 3/5 (heuristic detection). Faithfulness: 5/5 (extra entity ratio 0.00 if applicable)."
+  }
+]
