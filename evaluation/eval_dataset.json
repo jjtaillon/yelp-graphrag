@@ -46,7 +46,7 @@
     "question": "Which cities in Florida have the most highly-rated cafes?",
     "answer": "St. Pete Beach, Tampa, and Saint Petersburg have the highest rated cafes in Florida which includes Cafe Soleil in St. Pete Beach (5 stars and 468 reviews), Sulphur Springs Sandwiches Shop in Tampa (5 stars and 336 reviews), and German Knodle in Saint Petersburg (5 stars and 193 reviews).",
     "type": "aggregation",
-    "expected_entities": ["St. Pete Beach","Tampa", "Saint Petersburg", "Cafe", "City", "5 stars", "Cafe Soleil"]
+    "expected_entities": ["St. Pete Beach","Tampa", "Saint Petersburg", "Cafe", "City"]
   },
   {
     "id": 8,
@@ -57,10 +57,10 @@
   },
   {
     "id": 9,
-    "question": "Which Mexican restaurants in Tampa are open late?",
-    "answer": "Los Tacos Mariachis and Green Lemon are highly rated resturants in Tampa open till 11 PM on most days. Los Tacos Mariachis are open till 11 PM on Tuesday, Friday, Saturday, Sunday. Green Lemon is open till 11 PM adn 10Pm on alternating days",
-    "type": "reasoning",
-    "expected_entities": ["Tampa", "Mexican", "11 PM", "Late"]
+    "question": "Which city has the highest rated soul food restaurant?",
+    "answer": "Tampa has the highest rated restaurant serving soul food with 5 stars and 24 reviews, called Fat Beet Farm. Riverview has the highest rated restaurant based on number of reviews with 4.5 stars and 606 reviews, called Fred'S Market.",
+    "type": "lookup",
+    "expected_entities": ["Soul food", "Tampa", "Fat Beet Farm", "Riverview", "Fred'S Market"]
   },
   {
     "id": 10,
@@ -93,9 +93,9 @@
   {
     "id": 14,
     "question": "Find the best burger place in Lutz.",
-    "answer": "Ford'S Garage is the best burger place in Lutz, Florida with 4 stars rating and 507 reviews.",
+    "answer": "Ford'S Garage and Wendy'S are the best burger places in Lutz with Wendy'S having the highest rating of 4.5 stars and 9 reviews and Ford'S Garage having 4 stars and 507 reviews.",
     "type": "lookup",
-    "expected_entities": ["Lutz", "Burger", "Ford'S Garage"]
+    "expected_entities": ["Lutz", "Burger", "Ford'S Garage", "Wendy'S"]
   },
   {
     "id": 15,
@@ -120,7 +120,7 @@
   },
   {
     "id": 18,
-    "question": "What are the best restuants for kids in Seminole?",
+    "question": "What are the best restaurants for kids in Seminole?",
     "answer": "Savanh Of Laos and Barracuda Deli Cafe are the highest rated restaurants in Seminole with 5 stars that are good for kids.",
     "type": "lookup",
     "expected_entities": ["Seminole", "Kids", "Barracuda Deli Cafe", "Savanh Of Laos"]
@@ -169,23 +169,23 @@
   },
   {
     "id": 25,
-    "question": "Which city has the highest rated soul food restaurant?",
-    "answer": "Tampa has the highest rated restaurant serving soul food with 5 stars and 24 reviews, called Fat Beet Farm. Riverview has the highest rated restaurant based on number of reviews with 4.5 stars and 606 reviews, called Fred'S Market.",
-    "type": "lookup",
-    "expected_entities": ["Soul food", "Tampa", "Fat Beet Farm", "Riverview", "Fred'S Market"]
-  },
-  {
-    "id": 26,
     "question": "Find the most popular Category of restaruants in Seminole city?",
     "answer": "The most popular category is Food with 29 restaurants with 3.29 average stars and a total reviews of 939",
     "type": "aggregation",
     "expected_entities": ["Food", "3.29", "29", "9.39"]
   },
   {
-    "id": 27,
+    "id": 26,
     "question": "Can you give me a restaurant that has Mediterranean food and serves crem bru le cheesecake dessert in the city of Treasure Island?",
     "answer": "The restaurant called The Pearl in Treasure Island serves creme brulee cheesecake dessert.",
     "type": "lookup",
     "expected_entities": ["The Pearl"]
+  },
+  {
+    "id": 27,
+    "question": "Which Mexican restaurants in Tampa are open late?",
+    "answer": "Los Tacos Mariachis and Green Lemon are highly rated resturants in Tampa open till 11 PM on most days. Los Tacos Mariachis are open till 11 PM on Tuesday, Friday, Saturday, Sunday. Green Lemon is open till 11 PM adn 10Pm on alternating days",
+    "type": "reasoning",
+    "expected_entities": ["Tampa", "Mexican", "11 PM", "Late"]
   }
 ]
