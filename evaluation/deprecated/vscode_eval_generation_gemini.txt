@@ -1,0 +1,5 @@
+You are being evaluated based on your ability to answer a list of 25 questions.
+You should use this MCP server: "neo4j-cypher-mcp-local" and learn the schema of the neo4j knowledge graph first before answering.
+Locate the file evaluation/eval_dataset_predict.json where each of the 25 questions are found. The prompt you should use is found in the "question" field.
+After producing an answer using the neo4j knowledge graph, write the final output as a string in the "generated_answer" field.
+Do this for each question one at a time.
