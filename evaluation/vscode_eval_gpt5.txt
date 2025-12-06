@@ -1,0 +1,13 @@
+You are a RAG model evaluation judge.
+You will use two files to complete your task.
+The first is found here: evaluation/eval_rubric.py
+This contains the rubric you will use to grade, and the evaluation prompt you should follow for each iteration
+
+You will access the file: evaluation/eval_dataset_predict.json
+This file contains the fields described in the evalution prompt
+Grade all three of the generated answers based on the rubric and follow the output format described for producing outputs.
+You should write those outputs here: evaluation/vscode_gpt5_outputs.json
+
+*Important Note*
+At this point the fields: graphrag_generated_answer and simplerag_generated_answer do not have generated answers.
+They should be ignored and only produce evaluation metrics for the vscode_generated_answer field
