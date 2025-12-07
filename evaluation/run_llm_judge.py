@@ -1,27 +1,27 @@
 import os
 import json
 import numpy as np
-# from openai import OpenAI
+from openai import OpenAI
 import google.generativeai as genai
 from dotenv import load_dotenv
 from eval_rubric import system_prompt, create_user_prompt
 
 load_dotenv()
 
-# client = OpenAI(
-#    api_key=os.getenv("OPENAI_API_KEY") 
-# )
+client = OpenAI(
+   api_key=os.getenv("OPENAI_API_KEY") 
+)
 
 # Initalize Google Gemini Client
-api_key = os.getenv("GOOGLE_API_KEY")
-genai.configure(api_key=api_key)
+# api_key = os.getenv("GOOGLE_API_KEY")
+# genai.configure(api_key=api_key)
 
 MODEL_NAME = "gemini-2.5-pro" 
 model = genai.GenerativeModel(MODEL_NAME, system_instruction=system_prompt)
 
 
-INPUT_FILE_PATH = "evaluation/eval_datasets/vscode_agent_evaluation.json"
-OUTPUT_FILE_PATH = "evaluation/completed_evals/vscode_agent_evaluation_results_gemini.json"
+INPUT_FILE_PATH = "evaluation/eval_datasets/simple_rag_evaluation.json"
+OUTPUT_FILE_PATH = "evaluation/completed_evals/simple_rag_evaluation_results_gpt5.json"
 
 
 def load_data(filepath):
@@ -54,28 +54,34 @@ def evaluate_answer(row, model_name="gpt-4o"):
 
    try:
       # GPT API Call
-      # response = client.chat.completions.create(
-      #    model=model_name,
-      #    messages=[
-      #          {"role": "system", "content": system_prompt()},
-      #          {"role": "user", "content": prompt}
-      #    ],
-      #    temperature=0,
-      #    response_format={"type": "json_object"} # Forces valid JSON
-      # )
+      response = client.chat.completions.create(
+         model=model_name,
+         messages=[
+               {"role": "system", "content": system_prompt},
+               {"role": "user", "content": prompt}
+         ],
+         temperature=0,
+         response_format={"type": "json_object"} # Forces valid JSON
+      )
 
-      # Google Gemini API Call
-      response = model.generate_content(
-            prompt,
-            generation_config=genai.GenerationConfig(
-                response_mime_type="application/json",
-                temperature=0.0
-            )
-        )
+      result_text = response.choices[0].message.content
+      result_json = json.loads(result_text)
+        
+      # Add the original ID back so we can track it
+      result_json["original_id"] = row["id"]
+
+      # # Google Gemini API Call
+      # response = model.generate_content(
+      #       prompt,
+      #       generation_config=genai.GenerationConfig(
+      #           response_mime_type="application/json",
+      #           temperature=0.0
+      #       )
+      #   )
       
-      # Parse the response
-      result_json = json.loads(response.text)
-      result_json["original_id"] = row.get("id")
+      # # Parse the response
+      # result_json = json.loads(response.text)
+      # result_json["original_id"] = row.get("id")
       
       return result_json
 
