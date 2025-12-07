@@ -20,8 +20,8 @@ MODEL_NAME = "gemini-2.5-pro"
 model = genai.GenerativeModel(MODEL_NAME, system_instruction=system_prompt)
 
 
-INPUT_FILE_PATH = "evaluation/eval_datasets/simple_rag_evaluation.json"
-OUTPUT_FILE_PATH = "evaluation/completed_evals/simple_rag_evaluation_results.json"
+INPUT_FILE_PATH = "evaluation/eval_datasets/vscode_agent_evaluation.json"
+OUTPUT_FILE_PATH = "evaluation/completed_evals/vscode_agent_evaluation_results_gemini.json"
 
 
 def load_data(filepath):
