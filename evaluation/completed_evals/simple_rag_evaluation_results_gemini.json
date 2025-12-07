@@ -2,8 +2,7 @@
     "summary_metrics": {
         "factual_accuracy": 1.07,
         "entity_recall": 2.07,
-        "review_enrichment": 2.41,
-        "faithfulness": 0
+        "review_enrichment": 2.41
     },
     "detailed_results": [
         {

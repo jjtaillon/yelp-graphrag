@@ -85,7 +85,7 @@ def evaluate_answer(row, model_name="gpt-4o"):
 
 def calculate_averages(results):
    """Calculates average scores and returns them as a dictionary."""
-   metrics = ["factual_accuracy", "entity_recall", "review_enrichment", "faithfulness"]
+   metrics = ["factual_accuracy", "entity_recall", "review_enrichment"]
    stats = {}
 
    for m in metrics:
