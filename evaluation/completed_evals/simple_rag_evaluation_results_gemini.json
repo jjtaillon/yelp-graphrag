@@ -1,0 +1,306 @@
+{
+    "summary_metrics": {
+        "factual_accuracy": 1.07,
+        "entity_recall": 2.07,
+        "review_enrichment": 2.41
+    },
+    "detailed_results": [
+        {
+            "Question": "What are the best Mexican restaurants in Tampa, Florida?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 1
+            },
+            "reasoning": "Factual Accuracy is 1 because the model failed to answer the question and incorrectly stated that no specific restaurants were named, which directly contradicts the ground truth. Entity Recall is 2 because it only mentioned 'Mexican' and 'Tampa' (2 out of 4 entities), critically missing the primary entity 'Xtreme Tacos' and the '5 stars' rating. Review Enrichment is 1 as the answer provided no qualitative information from reviews, only a meta-commentary on the source data.",
+            "original_id": 1
+        },
+        {
+            "Question": "Which sushi restaurants in Clearwater have the highest average ratings?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 1
+            },
+            "reasoning": "Factual Accuracy: The model completely failed to answer the question, stating it was not possible to determine the answer. This is a direct contradiction of the ground truth. Entity Recall: The model only mentioned 'sushi' and 'restaurants', failing to recall the most important entities like the specific restaurant name, location, star rating, or review count. Review Enrichment: The model provided no qualitative information from reviews at all, instead claiming the provided information was insufficient.",
+            "original_id": 2
+        },
+        {
+            "Question": "Find the top 3 pizza places in Saint Petersburg based on customer reviews.",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 1
+            },
+            "reasoning": "Factual Accuracy is 1 because the generated answer provides a completely incorrect restaurant ('Papa Angelos') that is not mentioned in the ground truth, which lists Cali, Pizza Box, and Paul's Chicago Pizza. This is a direct contradiction. Entity Recall is 2 because the answer only contains one of the three expected entities ('pizza'), failing to mention the key location 'Saint Petersburg' or the entity 'Restaurant'. Review Enrichment is 1 because the answer provides no qualitative information from reviews at all; it simply lists a name without any context, quotes, or even a generic rating.",
+            "original_id": 3
+        },
+        {
+            "Question": "What are the best brunch spots in Brandon, Florida?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 4
+            },
+            "reasoning": "Factual Accuracy: The generated answer completely fails to name any of the specific restaurants listed in the ground truth, making it factually incorrect and unhelpful. Entity Recall: The answer only recalls 'Brandon' and 'Brunch' (2 out of 5 entities), failing to mention any of the key restaurant names. Review Enrichment: The answer provides good, specific details that are clearly derived from reviews (e.g., 'craft beers and wine', 'max mosas and great tuna bowls'), even though it fails to attribute them to a specific location.",
+            "original_id": 4
+        },
+        {
+            "Question": "Which pizza restaurants in Clearwater have more than 500 reviews?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 1
+            },
+            "reasoning": "The model completely failed to answer the question, stating the information was not available. This is a factual failure as the ground truth provides a direct answer. For entity recall, it only mentioned 'Clearwater' and 'pizza', missing the most important entities: the restaurant name and its review count. The answer provided no qualitative information or enrichment from reviews.",
+            "original_id": 5
+        },
+        {
+            "Question": "Where can I find the best Italian restaurants in Largo?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 5
+            },
+            "reasoning": "Factual Accuracy is a 1 because the model fails to identify the highest-rated restaurant from the Ground Truth and incorrectly states that it cannot provide specific names. Entity Recall is a 2 because it only recalls 'Largo' and 'Italian' (2/4 entities), critically missing the main entity (the restaurant name) and its rating. Review Enrichment is a 5 because the answer provides excellent, specific details from reviews, including direct quotes and mentions of specific dishes like 'veal marsala' and 'true Neapolitan pizza'.",
+            "original_id": 6
+        },
+        {
+            "Question": "Which cities in Florida have the most highly-rated cafes?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 3,
+                "review_enrichment": 1
+            },
+            "reasoning": "Factual Accuracy is a 1 because the generated answer contradicts the ground truth. It incorrectly identifies Tampa as the single city with the most highly-rated cafe and introduces Clearwater, while omitting St. Pete Beach and Saint Petersburg, which are listed as top cities in the ground truth. Entity Recall is a 3 because it mentions 3 out of 5 expected entities ('Tampa', 'Cafe', 'City'), but misses the other two key cities. Review Enrichment is a 1 because the answer provides no qualitative information from reviews; it only mentions a quantitative 'score' without any context or details about user sentiment.",
+            "original_id": 7
+        },
+        {
+            "Question": "What are the best sandwich shops in Palm Harbor, Florida?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 2,
+                "entity_recall": 3,
+                "review_enrichment": 5
+            },
+            "reasoning": "Factual Accuracy is low (2) because the answer is ambiguous and fails to name any of the specific, top-rated sandwich shops from the ground truth. It confirms good shops exist but doesn't identify them. Entity Recall is fair (3) as it includes 'Palm Harbor' and 'Sandwich' (2 of 4 entities), but critically misses the specific restaurant name and the star rating. Review Enrichment is excellent (5) because it provides direct quotes from reviews like 'hidden jewel' and 'insanely great sandwiches,' adding significant qualitative detail.",
+            "original_id": 8
+        },
+        {
+            "Question": "Which city has the highest rated soul food restaurant?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 1,
+                "review_enrichment": 1
+            },
+            "reasoning": "The model completely failed to answer the question. Its response, 'The provided reviews do not mention any specific cities,' is factually incorrect as the ground truth clearly identifies Tampa and Riverview. Consequently, it scored a 1 in Factual Accuracy. It also failed to mention any of the expected entities, resulting in a score of 1 for Entity Recall. Finally, it provided no information from the reviews, qualitative or quantitative, earning a 1 for Review Enrichment.",
+            "original_id": 9
+        },
+        {
+            "Question": "List the best burger restaurants in Clearwater.",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 1,
+                "review_enrichment": 1
+            },
+            "reasoning": "The model completely failed to answer the question, stating that no specific restaurant names were provided. This is a direct contradiction of the ground truth, resulting in the lowest possible score for Factual Accuracy. Consequently, it also failed to mention any of the expected entities (Entity Recall: 1) and provided no details from reviews, qualitative or quantitative (Review Enrichment: 1).",
+            "original_id": 10
+        },
+        {
+            "Question": "Which restaurants in Tampa have Michelin stars?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 5
+            },
+            "reasoning": "Factual Accuracy: The generated answer is a complete failure as it directly contradicts the ground truth, stating that no restaurants in Tampa have Michelin stars when the ground truth lists five. Entity Recall: The answer only recalls 'Tampa' and 'Michelin stars' out of seven expected entities, failing to mention any of the actual restaurants. This is a poor recall rate (<50%). Review Enrichment: The model scores perfectly on this metric because it includes a direct, specific quote from a review to support its answer, which is the highest standard for this category.",
+            "original_id": 11
+        },
+        {
+            "Question": "What are the best steakhouses in Largo?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 1
+            },
+            "reasoning": "Factual Accuracy: The generated answer is a complete failure as it directly contradicts the ground truth. It claims no information is available for steakhouses in Largo, while the ground truth identifies two specific locations. Entity Recall: The answer only recalls the general entity 'Steakhouse' but fails to mention the two specific and most important entities, 'Roosterfish Grill' and 'Sushi Spot / Hibachi'. This is a poor recall rate (1/3). Review Enrichment: The answer provides no qualitative or quantitative information from reviews at all, instead stating that no information exists.",
+            "original_id": 12
+        },
+        {
+            "Question": "Which resturants have a full bar and happy hour in Clearwater Beach",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 4
+            },
+            "reasoning": "Factual Accuracy is 1 because the model fails to name any of the correct restaurants from the ground truth, providing only vague, unidentifiable descriptions. Entity Recall is 2 because it mentions 'full bar' and 'happy hour' but omits the two most critical entities, the restaurant names ('The Bait House Tackle & Tavern', 'Sea-Guini'). Review Enrichment is 4 because the descriptions provided (e.g., 'Great beachfront cheap eats / Seafood burger joint') are good qualitative summaries of review themes, even though they are not linked to the correct entities.",
+            "original_id": 13
+        },
+        {
+            "Question": "Find the best burger place in Lutz.",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 3,
+                "review_enrichment": 5
+            },
+            "reasoning": "Factual Accuracy is a 1 because the generated answer identifies 'Brewtown Burgers' as the best, which directly contradicts the ground truth that names 'Ford'S Garage' and 'Wendy'S'. Entity Recall is a 3 because the answer mentions 'Lutz' and 'Burger' (2/4 entities) but completely misses the primary entities 'Ford'S Garage' and 'Wendy'S'. Review Enrichment scores a 5 because the answer is built entirely on direct quotes and specific details from reviews, such as 'burger focused menu' and 'top notch' quality, even though it uses them to support an incorrect conclusion.",
+            "original_id": 14
+        },
+        {
+            "Question": "Which restaurants in Hudson, Florida allow dogs and have outdoor seating?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 4
+            },
+            "reasoning": "Factual Accuracy (1/5): The generated answer directly contradicts the Ground Truth. It incorrectly states that no restaurants meet the criteria, while the Ground Truth provides three valid options. Entity Recall (2/5): The model failed to name any of the three correct restaurants. It only mentioned the general attributes ('dogs', 'outdoor space'), resulting in a recall of less than 50% of the expected entities. Review Enrichment (4/5): Despite the factual errors, the answer is well-enriched with qualitative details from reviews, such as 'nostalgic looking' and 'super dog friendly'. It successfully summarizes user sentiment with specific themes, even though it applies them to incorrect or unverified entities.",
+            "original_id": 15
+        },
+        {
+            "Question": "What is the best restaurant for dancing in Tarpon Springs?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 4
+            },
+            "reasoning": "Factual Accuracy is 1 because the model completely fails to identify the correct restaurant, 'Whiskey Wings', which is the central fact of the ground truth. Entity Recall is 2 because while it mentions 'Tarpon Springs' and 'Dancing', it omits the most critical entity, the restaurant's name. Review Enrichment scores a 4 because it successfully extracts specific qualitative themes from reviews, such as the presence of a 'live band' and 'lots of dancing', which is good enrichment despite the factual failure.",
+            "original_id": 16
+        },
+        {
+            "Question": "Which city has the highest rated Vietnamese restaurant in Florida?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 2,
+                "entity_recall": 2,
+                "review_enrichment": 1
+            },
+            "reasoning": "Factual Accuracy is rated 'Low' because while Tampa is one of the correct cities, the answer is misleadingly incomplete as it omits Oldsmar, which also has a top-rated restaurant. Entity Recall is 'Poor' because the answer only mentions one of the four expected entities ('Tampa'), for a 25% recall rate. Review Enrichment is 'None' as the answer provides no qualitative information, ratings, or details from reviews whatsoever.",
+            "original_id": 17
+        },
+        {
+            "Question": "What are the best restaurants for kids in Seminole?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 2
+            },
+            "reasoning": "Factual Accuracy is 1 because the model's answer directly contradicts the Ground Truth. It incorrectly states that no information is available, while the Ground Truth provides two specific restaurants. Entity Recall is 2 because the model only identifies 'Seminole' and 'Kids' (2/4 entities) but misses the two most important entities: the restaurant names. Review Enrichment is 2 because while the model includes quotes from reviews, they are for restaurants in different, incorrect locations, making the enrichment misleading rather than helpful.",
+            "original_id": 18
+        },
+        {
+            "Question": "Find the highest-rated Chinese restaurants in Tampa with over 500 reviews.",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 1
+            },
+            "reasoning": "Factual Accuracy: The model failed to answer the question and incorrectly stated that the information was not available. This is a direct contradiction of the Ground Truth, which provides a specific answer (Yummy House China Bistro). Entity Recall: The model recalled 'Chinese', 'Tampa', and '500', but critically missed the most important entity, 'Yummy House China Bistro', as well as the specific review count '815'. Missing the primary entity is a major failure. Review Enrichment: The answer provides no qualitative information from reviews whatsoever. It is a refusal to answer based on missing context, so it contains no enrichment.",
+            "original_id": 19
+        },
+        {
+            "Question": "Are there any fast food restaurants in St. Pete Beach?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 3,
+                "review_enrichment": 5
+            },
+            "reasoning": "Factual Accuracy is 1 because the generated answer directly contradicts the Ground Truth. It states it cannot confirm any fast food restaurants in St. Pete Beach, while the Ground Truth explicitly identifies Ihop as one. Entity Recall is 3 because the answer mentions 'Fast food' and 'St. Pete Beach' but fails to recall the primary entity, 'Ihop'. Review Enrichment is 5 because the answer provides excellent, specific details from the reviews it processed, such as 'good beach front place with seafood' and 'very fast service', even though these details led to an incorrect conclusion.",
+            "original_id": 20
+        },
+        {
+            "Question": "Are there any restaurants with a drive thru in Dunedin?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 1
+            },
+            "reasoning": "Factual Accuracy: The generated answer is a complete contradiction of the ground truth. It incorrectly states that no restaurants have a drive-thru, while the ground truth confirms that several do. Entity Recall: The answer only recalls 'Dunedin' and 'drive thru' (2 out of 6 entities). It completely fails to mention any of the specific restaurant names, which are the primary entities. Review Enrichment: The answer provides no qualitative information from reviews. It simply states that the information is not present, failing to enrich the response with any details.",
+            "original_id": 21
+        },
+        {
+            "Question": "Best restaurants with free wifi and are good for kids in Pinellas Park.",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 1
+            },
+            "reasoning": "Factual Accuracy: The model's answer is a complete failure. It claims no information is available, which directly contradicts the ground truth that provides three specific restaurants meeting the criteria. Entity Recall: The model only recalled 2 out of 6 entities ('free wifi', 'kids'). It failed to mention the location or any of the correct restaurant names, which are the primary entities. Review Enrichment: The answer provides no qualitative or quantitative information from reviews at all, scoring a 1.",
+            "original_id": 22
+        },
+        {
+            "Question": "What Restaurants in Spring Hill have beer and wine?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 2,
+                "review_enrichment": 1
+            },
+            "reasoning": "Factual Accuracy is 1 because the generated answer provides a completely incorrect restaurant ('Nouvelle Cuisine') which contradicts the ground truth. Entity Recall is 2 because the answer only mentions 'Beer and wine', recalling just 1 of the 4 expected entities and missing the most important ones (the correct restaurant names). Review Enrichment is 1 because the answer contains no qualitative information, ratings, or details from customer reviews.",
+            "original_id": 23
+        },
+        {
+            "Question": "Which restaurants in Brandon, allow reservations and have outdoor seating?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 3,
+                "review_enrichment": 5
+            },
+            "reasoning": "Factual Accuracy (1/5): The model's answer directly contradicts the ground truth. It claims no restaurant meets the criteria, whereas the ground truth identifies 'German Bistro 2' as the correct answer. This is a complete factual failure.\n\nEntity Recall (3/5): The model recalled 2 out of 4 entities ('Reservation', 'Outdoor seating'), which is 50%. However, it failed to recall the most critical entities: the restaurant name ('German Bistro 2') and the location ('Largo').\n\nReview Enrichment (5/5): The model provided a direct quote from a review ('Outdoor seating in the front and back') to justify its answer. This demonstrates an excellent ability to extract specific details from review text, even if the overall conclusion was incorrect.",
+            "original_id": 24
+        },
+        {
+            "Question": "Find the most popular Category of restaruants in Seminole city?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 1,
+                "review_enrichment": 2
+            },
+            "reasoning": "Factual Accuracy: The generated answer is a complete contradiction of the ground truth. It claims there is no single most popular category, whereas the ground truth clearly identifies 'Food' as the most popular. Entity Recall: The answer fails to mention any of the four expected entities ('Food', '3.29', '29', '939'). Review Enrichment: The model makes a weak attempt to use review data by mentioning 'pasta' and inferring categories. However, it provides no qualitative information or user sentiment, which is the purpose of review enrichment. It simply lists items without context.",
+            "original_id": 25
+        },
+        {
+            "Question": "Can you give me a restaurant that has Mediterranean food and serves crem bru le cheesecake dessert in the city of Treasure Island?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 1,
+                "review_enrichment": 1
+            },
+            "reasoning": "The generated answer directly contradicts the ground truth by stating that no restaurant serves the requested dessert, when in fact 'The Pearl' does. Consequently, it fails to recall the single expected entity. The answer also provides no qualitative information from reviews, only making a negative claim about their content.",
+            "original_id": 26
+        },
+        {
+            "Question": "Which Mexican restaurants in Tampa are open late?",
+            "Model": "Simple RAG",
+            "scores": {
+                "factual_accuracy": 1,
+                "entity_recall": 3,
+                "review_enrichment": 1
+            },
+            "reasoning": "Factual Accuracy: The generated answer is a complete failure. It contradicts the ground truth by mentioning a 24/7 restaurant, whereas the ground truth identifies two specific restaurants open until 11 PM. It fails to name any correct restaurant. Entity Recall: The answer mentions 'Tampa' and 'Mexican', which is 2 out of the 4 expected entities (50%), earning it a 'Fair' score. It misses '11 PM' and 'Late'. Review Enrichment: The answer provides no qualitative information from reviews at all. It explicitly states that the information is not in the provided reviews, resulting in the lowest score.",
+            "original_id": 27
+        }
+    ]
+}

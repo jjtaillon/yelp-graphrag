@@ -3,7 +3,6 @@ import numpy as np
 import pandas as pd
 import requests
 from dotenv import load_dotenv
-from neo4j import GraphDatabase
 
 # ==========================================================
 # 1. CONFIG
@@ -16,7 +15,7 @@ TOP_K = 5
 
 API_KEY = os.getenv("GOOGLE_API_KEY")
 if not API_KEY:
-   raise RuntimeError("Missing GEMINI_API_KEY in .env")
+   raise RuntimeError("Missing GOOGLE_API_KEY in .env")
 
 # Gemini endpoints
 EMBED_URL = (
@@ -30,13 +29,6 @@ GEN_URL = (
    f"{GEN_MODEL}:generateContent"
 )
 
-# Neo4j
-NEO4J_URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
-NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
-NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD")
-if not NEO4J_PASSWORD:
-   raise RuntimeError("Missing NEO4J_PASSWORD in .env")
-
 # ==========================================================
 # 2. LOAD DATA & EMBEDDINGS
 # ==========================================================
@@ -44,6 +36,7 @@ if not NEO4J_PASSWORD:
 print("Loading reviews + embeddings...")
 df = pd.read_parquet(DATA_FILE)
 
+# Ensure embeddings exist
 df = df[df["embedding"].notna()].reset_index(drop=True)
 print(f"Loaded {len(df):,} valid rows")
 
@@ -80,18 +73,19 @@ def get_question_embedding(text: str) -> np.ndarray:
 def generate_answer_with_gemini(question: str, context_blocks: list) -> str:
    ctx = "\n\n".join(context_blocks)
 
+   # Updated prompt to remove KG references
    prompt = f"""
-Use ONLY the following reviews + knowledge graph metadata.
-Do NOT hallucinate any restaurant not in the context.
+   Use ONLY the following reviews.
+   Do NOT hallucinate details not found in the context.
 
-Question:
-{question}
+   Question:
+   {question}
 
-Context:
-{ctx}
+   Context:
+   {ctx}
 
-Provide a short, accurate answer.
-"""
+   Provide a short, accurate answer.
+   """
 
    payload = {"contents": [{"parts": [{"text": prompt}]}]}
 
@@ -109,35 +103,7 @@ Provide a short, accurate answer.
    return resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
 
 # ==========================================================
-# 4. NEO4J HELPERS
-# ==========================================================
-
-driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
-
-def fetch_kg_context(review_ids):
-   cypher = """
-   MATCH (r:Review)-[:ABOUT]->(b:Business)
-   WHERE r.review_id IN $rids
-   RETURN
-      r.review_id AS review_id,
-      b.name AS business_name,
-      b.city AS city,
-      b.stars AS business_stars,
-      b.review_count AS business_num_reviews,
-      b.categories AS categories,
-      b.good_for_kids AS good_for_kids,
-      b.wifi AS wifi,
-      b.alcohol AS alcohol
-   """
-
-   with driver.session(database="neo4j") as session:
-      result = session.run(cypher, rids=review_ids)
-      rows = [r.data() for r in result]
-
-   return {row["review_id"]: row for row in rows}
-
-# ==========================================================
-# 5. SEMANTIC SEARCH
+# 4. SEMANTIC SEARCH
 # ==========================================================
 
 def semantic_search(question, k=TOP_K):
@@ -153,15 +119,12 @@ def semantic_search(question, k=TOP_K):
    return hits
 
 # ==========================================================
-# 6. MAIN QA FUNCTION
+# 5. MAIN QA FUNCTION
 # ==========================================================
 
 def answer_question(question: str):
    print("\nSearching...")
    hits = semantic_search(question)
-
-   rids = hits["review_id"].tolist()
-   kg_map = fetch_kg_context(rids)
 
    context_blocks = []
 
@@ -170,33 +133,15 @@ def answer_question(question: str):
    for _, row in hits.iterrows():
       rid = row["review_id"]
       text = row["text"]
+      # Snippet for display purposes only
       snippet = text[:250] + "..." if len(text) > 250 else text
-
-      k = kg_map.get(rid, None)
-
-      if k:
-         name = k.get("business_name", "Unknown")
-         city = k.get("city", "Unknown")
-         stars = k.get("business_stars", "N/A")
-         num_rev = k.get("business_num_reviews", "N/A")
-         categories = k.get("categories", "N/A")
-         kids = k.get("good_for_kids", "Unknown")
-         wifi = k.get("wifi", "Unknown")
-         alcohol = k.get("alcohol", "Unknown")
-
-         kg_text = (
-               f"{name} in {city} — {stars} ({num_rev} reviews). "
-               f"Categories: {categories}. Kids: {kids}. WiFi: {wifi}. Alcohol: {alcohol}."
-         )
-      else:
-         kg_text = "No business metadata available."
 
       print(f"\nReview ID: {rid} | score={row['score']:.3f}")
       print("Review:", snippet)
-      print("KG:", kg_text)
 
+      # Build context from review text only
       context_blocks.append(
-         f"Review (score={row['score']:.3f}): {snippet}\nBusiness: {kg_text}"
+         f"Review (score={row['score']:.3f}): {text}"
       )
 
    print("\nGenerating answer...")
@@ -206,13 +151,15 @@ def answer_question(question: str):
    print(answer)
    print("\n")
 
+   return answer
+
 
 # ==========================================================
-# 7. LOOP
+# 6. LOOP
 # ==========================================================
 
 def main():
-   print("RAG + Neo4j Knowledge Graph ready.")
+   print("Simplpe RAG ready.")
    while True:
       q = input("\nAsk a question (or 'exit'): ").strip()
       if q.lower() in {"exit", "quit"}:
