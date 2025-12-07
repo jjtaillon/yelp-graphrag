@@ -131,18 +131,49 @@ async def main():
       result = await orchestrator_agent.ainvoke(state)
       return result
        
+
+   # When the graph is without Orchestrator
+   async def retriever_wrapper_node(state: AgentState) -> AgentState:
+      # query = state['messages'][-1].content
+      # state['messages'][-1].content = f"Find data in the Neo4j Graph DB using following Natural Language Query: {query}"
+      result = await retriever_agent.ainvoke(state)
+      return result
    
 
-   async def retriever_wrapper_node(state: AgentState) -> AgentState:
-      # Fetch the NL Query from the Orchestrator's final output
-      nl_query = state["messages"][-1].content[0]['text'].replace("retriever:", "").strip()
+   # async def retriever_wrapper_node(state: AgentState) -> AgentState:
+   #    # Fetch the NL Query from the Orchestrator's final output
+   #    nl_query = state["messages"][-1].content[0]['text'].replace("retriever:", "").strip()
 
-      retriever_input = {
-          "messages": [HumanMessage(content = f"Find restaurants in the Neo4j graph DB using following Natural Language Query: {nl_query}")]
-      }
+   #    retriever_input = {
+   #        "messages": [HumanMessage(content = f"Find restaurants in the Neo4j graph DB using following Natural Language Query: {nl_query}")]
+   #    }
 
-      result = await retriever_agent.ainvoke(retriever_input)
-      return result
+   #    result = await retriever_agent.ainvoke(retriever_input)
+   #    return result
+
+
+
+   # # Init State Graph
+   # graph = StateGraph(AgentState)
+
+   # # Add Nodes
+   # graph.add_node("orchestrator", orchestrator_wrapper_node)
+   # graph.add_node("retriever", retriever_wrapper_node)
+
+   # # Add Edges
+   # graph.add_edge(START, "orchestrator")
+   # graph.add_conditional_edges(
+   #    "orchestrator",
+   #    conditional_edges_for_orchestrator,
+   #    {
+   #       "end": END,
+   #       "retriever": "retriever"
+   #    }
+   # )
+   # graph.add_edge("retriever", END)
+
+   # # Compile the Graph
+   # compiled_graph = graph.compile()
 
 
 
@@ -150,19 +181,10 @@ async def main():
    graph = StateGraph(AgentState)
 
    # Add Nodes
-   graph.add_node("orchestrator", orchestrator_wrapper_node)
    graph.add_node("retriever", retriever_wrapper_node)
 
    # Add Edges
-   graph.add_edge(START, "orchestrator")
-   graph.add_conditional_edges(
-      "orchestrator",
-      conditional_edges_for_orchestrator,
-      {
-         "end": END,
-         "retriever": "retriever"
-      }
-   )
+   graph.add_edge(START, "retriever")
    graph.add_edge("retriever", END)
 
    # Compile the Graph

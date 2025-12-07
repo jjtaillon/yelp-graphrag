@@ -1,0 +1,214 @@
+{
+    "Restaurant": {
+        "type": "node",
+        "count": 8731,
+        "properties": {
+            "alcohol": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "hours": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "drive_thru": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "wifi": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "happy_hour": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "is_open": {
+                "indexed": false,
+                "type": "BOOLEAN"
+            },
+            "restaurant_id": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "restaurants_reservations": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "business_parking": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "review_count": {
+                "indexed": false,
+                "type": "FLOAT"
+            },
+            "stars": {
+                "indexed": false,
+                "type": "FLOAT"
+            },
+            "dietary_restrictions": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "good_for_dancing": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "dogs_allowed": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "name": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "good_for_kids": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "outdoor_seating": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "best_nights": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "accepts_credit_cards": {
+                "indexed": false,
+                "type": "STRING"
+            }
+        },
+        "relationships": {
+            "HAS_REVIEW": {
+                "direction": "out",
+                "labels": [
+                    "Review"
+                ]
+            },
+            "HAS_CATEGORY": {
+                "direction": "out",
+                "labels": [
+                    "Category"
+                ]
+            },
+            "IN_CITY": {
+                "direction": "out",
+                "labels": [
+                    "Location"
+                ]
+            }
+        }
+    },
+    "Category": {
+        "type": "node",
+        "count": 82,
+        "properties": {
+            "category": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "category_id": {
+                "indexed": false,
+                "type": "STRING"
+            }
+        },
+        "relationships": {
+            "HAS_CATEGORY": {
+                "direction": "in",
+                "labels": [
+                    "Restaurant"
+                ]
+            }
+        }
+    },
+    "HAS_CATEGORY": {
+        "type": "relationship",
+        "count": 16987
+    },
+    "HAS_REVIEW": {
+        "type": "relationship",
+        "count": 530416
+    },
+    "Review": {
+        "type": "node",
+        "count": 530416,
+        "properties": {
+            "date": {
+                "indexed": false,
+                "type": "DATE_TIME"
+            },
+            "text_len": {
+                "indexed": false,
+                "type": "INTEGER"
+            },
+            "review_id": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "cool": {
+                "indexed": false,
+                "type": "INTEGER"
+            },
+            "stars": {
+                "indexed": false,
+                "type": "FLOAT"
+            },
+            "text": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "text_tip": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "embedding": {
+                "indexed": false,
+                "type": "LIST"
+            },
+            "useful": {
+                "indexed": false,
+                "type": "INTEGER"
+            },
+            "funny": {
+                "indexed": false,
+                "type": "INTEGER"
+            }
+        },
+        "relationships": {
+            "HAS_REVIEW": {
+                "direction": "in",
+                "labels": [
+                    "Restaurant"
+                ]
+            }
+        }
+    },
+    "IN_CITY": {
+        "type": "relationship",
+        "count": 8731
+    },
+    "Location": {
+        "type": "node",
+        "count": 89,
+        "properties": {
+            "city": {
+                "indexed": false,
+                "type": "STRING"
+            },
+            "location_id": {
+                "indexed": false,
+                "type": "STRING"
+            }
+        },
+        "relationships": {
+            "IN_CITY": {
+                "direction": "in",
+                "labels": [
+                    "Restaurant"
+                ]
+            }
+        }
+    }
+}
