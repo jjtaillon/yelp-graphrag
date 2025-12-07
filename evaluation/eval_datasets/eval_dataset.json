@@ -172,7 +172,7 @@
     "question": "Find the most popular Category of restaruants in Seminole city?",
     "answer": "The most popular category is Food with 29 restaurants with 3.29 average stars and a total reviews of 939",
     "type": "aggregation",
-    "expected_entities": ["Food", "3.29", "29", "9.39"]
+    "expected_entities": ["Food", "3.29", "29", "939"]
   },
   {
     "id": 26,

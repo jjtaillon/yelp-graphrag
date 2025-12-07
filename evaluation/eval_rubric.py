@@ -22,40 +22,34 @@ EVALUATE ON THESE 4 METRICS (Scale 1-5):
    - 3 (Basic): Mentions "good reviews" or "highly rated" generically without specific details about food or service.
    - 2 (Weak): Vague reference to popularity (e.g., "people like it") with no meaningful qualitative information.
    - 1 (None): Only lists quantitative numbers (stars/counts) with no qualitative text from reviews.
-
-# 4. FAITHFULNESS (1-5)
-#    - 5 (Strict): Every claim in the answer is directly supported by the provided context/data. No outside knowledge or assumptions.
-#    - 4 (High): Core claims are supported, but includes harmless conversational filler or transitional text not explicitly in data.
-#    - 3 (Mixed): The answer is mostly faithful but assumes minor details not in evidence (e.g., assumes "parking is available" if not mentioned).
-#    - 2 (Low): Includes significant details that are not in the source data (e.g., inventing specific menu items or prices).
 """
 
-evaluation_prompt = """
 
-You are a RAG Evaluation Judge. 
-Your task is to evaluate a "Generated Answer" against a "Ground Truth" and a list of "Expected Entities".
+system_prompt = f"""
+   You are a RAG Evaluation Judge. 
+   Your task is to evaluate a "Generated Answer" against a "Ground Truth" and a list of "Expected Entities" using the following rubric:
+   
+   {rubric}
+   """
 
-INPUT DATA:
-1. Question: {question}
-2. Ground Truth Answer: {answer}
-3. Expected Entities: {expected_entities}
-4. VSCode Generated Answer: {vscode_generated_answer}
-5. GraphRAG Generated Answer: {graphrag_generated_answer}
-6. SimpleRAG Generated Answer: {simplerag_generated_answer}
+def create_user_prompt(question, ground_truth_answer, expected_entities, generated_answer, generation_method):
+   evaluation_prompt = f"""
+   INPUT DATA:
+   1. Question: {question}
+   2. Ground Truth Answer: {ground_truth_answer}
+   3. Expected Entities: {expected_entities}
+   4. Generated Answer: {generated_answer}
 
-
-OUTPUT FORMAT (JSON ONLY):
-{
-  "Question": {question},
-  "Model": {"generation method"} 
-  "scores": {
-    "factual_accuracy": 5,
-    "entity_recall": 5,
-    "review_enrichment": 5,
-    "faithfulness": 5
-  },
-  "reasoning": "Brief explanation of why these scores were given."
-}
-
-
-"""
+   OUTPUT FORMAT (JSON ONLY):
+   {{
+      "Question": "{question}",
+      "Model": "{generation_method}",
+      "scores": {{
+         "factual_accuracy": 0-5,
+         "entity_recall": 0-5,
+         "review_enrichment": 0-5
+      }},
+      "reasoning": "Explanation of why these scores were given."
+   }}
+   """
+   return evaluation_prompt

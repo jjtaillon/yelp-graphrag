@@ -1,0 +1,332 @@
+[
+    {
+        "id": 1,
+        "question": "What are the best Mexican restaurants in Tampa, Florida?",
+        "ground_truth_answer": "Xtreme Tacos - Seminole Heights is the highest rated Mexican resturant in Tampa Florida with 5 stars and 145 reviews. Rene'S Mexican Kitchen, Azteca Rojo, and Pinch A Taco are also 5 star options for Mexican food Tampa",
+        "expected_entities": [
+            "Xtreme Tacos",
+            "Mexican",
+            "Tampa",
+            "5 stars"
+        ],
+        "predicted_answer": "The provided reviews do not name any specific Mexican restaurants. They describe a \"best\" or \"great\" Mexican restaurant in Tampa without providing its name."
+    },
+    {
+        "id": 2,
+        "question": "Which sushi restaurants in Clearwater have the highest average ratings?",
+        "ground_truth_answer": "Ken Sushi & Asian Bistro has the highest average rating of 4.5 stars with 385 reviews. It is a highly rated Sushi restaurant in Clearwater, Florida.",
+        "expected_entities": [
+            "Clearwater",
+            "Sushi",
+            "Restaurant",
+            "Ken Sushi & Asian Bistro",
+            "4.5 stars",
+            "385 reviews"
+        ],
+        "predicted_answer": "The provided reviews do not mention any specific restaurant names, so it is not possible to determine which sushi restaurants have the highest average ratings."
+    },
+    {
+        "id": 3,
+        "question": "Find the top 3 pizza places in Saint Petersburg based on customer reviews.",
+        "ground_truth_answer": "Cali - Saint Petersburg, Pizza Box, and Paul'S Chicago Pizza are the highest rated pizza places in Saint Petersburg with 673, 297, and 189 reviews respectively. One cusotmer mentions that Cali - Saint Petersburg is 'consistently excellent. good quality, fresh food, well prepared.'",
+        "expected_entities": [
+            "Saint Petersburg",
+            "Pizza",
+            "Restaurant"
+        ],
+        "predicted_answer": "Based on the provided reviews, only one pizza place is explicitly named:\n\n1.  Papa Angelos"
+    },
+    {
+        "id": 4,
+        "question": "What are the best brunch spots in Brandon, Florida?",
+        "ground_truth_answer": "Hole In One Donuts - Brandon (5 stars and 85 reviews), Lc'S Cafe & Supper Club (5 stars and 75 reviews), The Wooden Spoon Diner (4.5 stars and 184 reviews), are all highly rated brunch spots in Brandon, Florida.",
+        "expected_entities": [
+            "Brandon",
+            "Brunch",
+            "Hole In One Donuts",
+            "Lc'S Cafe & Supper Club",
+            "The Wooden Spoon Diner"
+        ],
+        "predicted_answer": "Based on the reviews, there are great brunch spots in Brandon, Florida. One offers a solid brunch menu with craft beers and wine, while another is known for its max mosas and great tuna bowls."
+    },
+    {
+        "id": 5,
+        "question": "Which pizza restaurants in Clearwater have more than 500 reviews?",
+        "ground_truth_answer": "Cristino'S Coal Oven Pizza in Clearwater, Florida has 936 reviews and is rated highly at 4.5 stars.",
+        "expected_entities": [
+            "Clearwater",
+            "Pizza",
+            "Cristino'S Coal Oven Pizza",
+            "936 reviews"
+        ],
+        "predicted_answer": "The provided context does not mention specific pizza restaurant names or their review counts. Therefore, it is not possible to identify which pizza restaurants in Clearwater have more than 500 reviews from the given information."
+    },
+    {
+        "id": 6,
+        "question": "Where can I find the best Italian restaurants in Largo?",
+        "ground_truth_answer": "Pie12 Napoletana Coal Fired Pizzeria is the highest rated Italian restaurant in Largo with 5 stars and 80 reviews. Anthony'S Deli Warehouse and Da Pollani'S are great Italian options in Largo, FLorida",
+        "expected_entities": [
+            "Largo",
+            "Italian",
+            "Pie12 Napoletana Coal Fired Pizzeria",
+            "5 stars"
+        ],
+        "predicted_answer": "The reviews indicate there are several excellent Italian restaurants in Largo, but they do not provide specific names or addresses.\n\nOne is described as \"our favorite italian restaurant in largo\" and offers veal marsala, lasagna, caesar salad, cannoli, and good breads.\nAnother offers \"best pizza in largo,\" featuring amazing meatballs, great wine, and true Neapolitan pizza.\nA third is \"a little italian eatery right here in largo\" that serves complimentary olive oil bread, pasta fagiol, shrimp scampi, and fettuccini alfredo."
+    },
+    {
+        "id": 7,
+        "question": "Which cities in Florida have the most highly-rated cafes?",
+        "ground_truth_answer": "St. Pete Beach, Tampa, and Saint Petersburg have the highest rated cafes in Florida which includes Cafe Soleil in St. Pete Beach (5 stars and 468 reviews), Sulphur Springs Sandwiches Shop in Tampa (5 stars and 336 reviews), and German Knodle in Saint Petersburg (5 stars and 193 reviews).",
+        "expected_entities": [
+            "St. Pete Beach",
+            "Tampa",
+            "Saint Petersburg",
+            "Cafe",
+            "City"
+        ],
+        "predicted_answer": "Based on the provided reviews, Tampa has the most highly-rated cafe (score=0.737) among the cities mentioned. Clearwater also has a highly-rated cafe (score=0.729)."
+    },
+    {
+        "id": 8,
+        "question": "What are the best sandwich shops in Palm Harbor, Florida?",
+        "ground_truth_answer": "Rocky Mountain Subs (5 stars and 92 reviews), Piper'S Scratch Pizza Shop (5 stars and 51 reviews), and Fat Jaxs Sandwich Shop (5 stars and 6 reviews) are the highest rated sandwich shops in Palm Harbor",
+        "expected_entities": [
+            "Palm Harbor",
+            "Sandwich",
+            "Rocky Mountain Subs",
+            "5 stars"
+        ],
+        "predicted_answer": "Based on the reviews, there is an amazing sandwich shop in Palm Harbor described as a \"hidden jewel\" that people specifically travel to visit. Additionally, an \"insanely great sandwiches\" shop serves the Dunedin, Palm Harbor, and Tarpon Springs area and \"doesn't disappoint.\""
+    },
+    {
+        "id": 9,
+        "question": "Which city has the highest rated soul food restaurant?",
+        "ground_truth_answer": "Tampa has the highest rated restaurant serving soul food with 5 stars and 24 reviews, called Fat Beet Farm. Riverview has the highest rated restaurant based on number of reviews with 4.5 stars and 606 reviews, called Fred'S Market.",
+        "expected_entities": [
+            "Soul food",
+            "Tampa",
+            "Fat Beet Farm",
+            "Riverview",
+            "Fred'S Market"
+        ],
+        "predicted_answer": "The provided reviews do not mention any specific cities."
+    },
+    {
+        "id": 10,
+        "question": "List the best burger restaurants in Clearwater.",
+        "ground_truth_answer": "Pearly'S Beach Eats serves burgers and is highly rated with 4.5 stars and 864 reviews. Sandbar and Ryan'S Island Cafe are also great options both with 4.5 stars.",
+        "expected_entities": [
+            "Clearwater",
+            "Burgers",
+            "Pearly'S Beach Eats"
+        ],
+        "predicted_answer": "The provided reviews do not mention specific restaurant names."
+    },
+    {
+        "id": 11,
+        "question": "Which restaurants in Tampa have Michelin stars?",
+        "ground_truth_answer": "Restaurants in Tampa that have Michelin stars include Noble Rice, Restaurant Bt, Rooster & The Till, Jotoro Kitchen & Tequila Bar, and Edison: Food+Drink Lab",
+        "expected_entities": [
+            "Tampa",
+            "Michelin stars",
+            "Noble Rice",
+            "Restaurant Bt",
+            "Rooster & The Till",
+            "Jotoro Kitchen & Tequila Bar",
+            "Edison: Food+Drink Lab"
+        ],
+        "predicted_answer": "Based on the provided reviews, no restaurants in Tampa are stated to have Michelin stars. One review speculates that a restaurant \"would probably be bib gourmand or one star if it were in one of the us markets michelin bothers to visit,\" implying it currently does not."
+    },
+    {
+        "id": 12,
+        "question": "What are the best steakhouses in Largo?",
+        "ground_truth_answer": "Roosterfish Grill and Sushi Spot / Hibachi are highly rated steakhouses in Largo with 4 stars and over 200 reviews.",
+        "expected_entities": [
+            "Steakhouse",
+            "Roosterfish Grill",
+            "Sushi Spot / Hibachi"
+        ],
+        "predicted_answer": "Based on the provided reviews, there is no information about the best steakhouses specifically in Largo. The reviews mention steakhouses in Tampa and one in Pinellas."
+    },
+    {
+        "id": 13,
+        "question": "Which resturants have a full bar and happy hour in Clearwater Beach",
+        "ground_truth_answer": "The Bait House Tackle & Tavern (4.5 stars and 651 reviews) and Sea-Guini (4.5 stars and 417 reviews) are the highest rated restaurants with full bar and happy hour in Clearwater beach.",
+        "expected_entities": [
+            "Full bar",
+            "Happy hour",
+            "The Bait House Tackle & Tavern",
+            "Sea-Guini"
+        ],
+        "predicted_answer": "Based on the reviews, the following establishments have a full bar and happy hour in Clearwater Beach:\n\n*   Our favorite bar in the clearwater area (Review score=0.844)\n*   Great beachfront cheap eats / Seafood burger joint (Review score=0.832)\n*   Sports bar in clearwater beach (Review score=0.830)"
+    },
+    {
+        "id": 14,
+        "question": "Find the best burger place in Lutz.",
+        "ground_truth_answer": "Ford'S Garage and Wendy'S are the best burger places in Lutz with Wendy'S having the highest rating of 4.5 stars and 9 reviews and Ford'S Garage having 4 stars and 507 reviews.",
+        "expected_entities": [
+            "Lutz",
+            "Burger",
+            "Ford'S Garage",
+            "Wendy'S"
+        ],
+        "predicted_answer": "Based on the reviews:\n\nBrewtown Burgers is mentioned as a \"burger joint and sports bar in lutz\" (Review 5) and one review describes the \"best sports bar in the lutz area\" as having a \"burger focused menu\" with \"surprisingly unique\" and \"top notch\" quality burgers (Review 3), suggesting this refers to Brewtown Burgers.\n\nAdditionally, one review states: \"the burgers there are the best in lutz\" (Review 2). While this review doesn't explicitly name the place, given the overall context of burger places and sports bars in Lutz, Brewtown Burgers is the most strongly praised and named contender."
+    },
+    {
+        "id": 15,
+        "question": "Which restaurants in Hudson, Florida allow dogs and have outdoor seating?",
+        "ground_truth_answer": "restaurants in Hudson that allow dogs and have outdoor seating include Hudson Beach Ice Cream Parlor, Roger'S Chicago Hotdogs, and Kickin Wingz.",
+        "expected_entities": [
+            "Hudson Beach Ice Cream Parlor",
+            "Roger'S Chicago Hotdogs",
+            "Kickin Wingz",
+            "Dogs allowed",
+            "Outdoor seating"
+        ],
+        "predicted_answer": "Based on the provided reviews, no restaurant explicitly states it is in Hudson, Florida, allows dogs, and has outdoor seating.\n\n*   A \"nostalgic looking restaurant in hudson fl\" is mentioned, but there is no information about it being dog-friendly or having outdoor seating.\n*   \"The Venus Restaurant\" is described as having an outdoor space and being super dog friendly, but its location in Hudson, Florida, is not specified."
+    },
+    {
+        "id": 16,
+        "question": "What is the best restaurant for dancing in Tarpon Springs?",
+        "ground_truth_answer": "Whiskey Wings is the highest rated open restaurant in Tarpon Springs that is good for dancing.",
+        "expected_entities": [
+            "Tarpon Springs",
+            "Whiskey Wings",
+            "Dancing"
+        ],
+        "predicted_answer": "The reviews mention a restaurant in Tarpon Springs that had a live band and lots of dancing, but the name of the restaurant is not provided in the context."
+    },
+    {
+        "id": 17,
+        "question": "Which city has the highest rated Vietnamese restaurant in Florida?",
+        "ground_truth_answer": "Pok\u00c3\u00a9 Island Plus is the highest rated Vietnamese restaurant in Oldsmar, FL and Fuzion Spice is the highest rated Vietnamese restaurant in Tampa. Both have 5 stars.",
+        "expected_entities": [
+            "Pok\u00c3\u00a9 Island Plus",
+            "Fuzion Spice",
+            "Oldsmar",
+            "Tampa"
+        ],
+        "predicted_answer": "Tampa"
+    },
+    {
+        "id": 18,
+        "question": "What are the best restaurants for kids in Seminole?",
+        "ground_truth_answer": "Savanh Of Laos and Barracuda Deli Cafe are the highest rated restaurants in Seminole with 5 stars that are good for kids.",
+        "expected_entities": [
+            "Seminole",
+            "Kids",
+            "Barracuda Deli Cafe",
+            "Savanh Of Laos"
+        ],
+        "predicted_answer": "Based on the provided reviews, there is no information about restaurants specifically in Seminole that are best for kids.\n\nOne review mentions a place in Seminole Heights that \"really works for us parents,\" and another mentions a \"kid friendly\" restaurant in Tampa."
+    },
+    {
+        "id": 19,
+        "question": "Find the highest-rated Chinese restaurants in Tampa with over 500 reviews.",
+        "ground_truth_answer": "Yummy House China Bistro is the highest rated Chinese restaurant in Tampa with over 500 reviews. It has 815 reviews and has a 4 stars rating.",
+        "expected_entities": [
+            "Chinese",
+            "Tampa",
+            "Yummy House China Bistro",
+            "500",
+            "815"
+        ],
+        "predicted_answer": "The provided context does not include information about the number of reviews for any of the Chinese restaurants mentioned in Tampa. Therefore, it is not possible to identify the highest-rated Chinese restaurants in Tampa with over 500 reviews."
+    },
+    {
+        "id": 20,
+        "question": "Are there any fast food restaurants in St. Pete Beach?",
+        "ground_truth_answer": "There is an Ihop in St. Pete Beach for fast food with a 3.5 stars rating and 55 reviews.",
+        "expected_entities": [
+            "Fast food",
+            "St. Pete Beach",
+            "Ihop"
+        ],
+        "predicted_answer": "The provided reviews mention \"fast food\" options in \"st. pete\" generally and along \"gulf boulevard in st. pete,\" but they do not explicitly state that any of these are located *in St. Pete Beach*. One review mentions a \"good beach front place with seafood\" in St. Pete Beach, and another mentions a place with \"very fast service\" located near \"saint pete beach suites,\" but neither of these are explicitly called \"fast food restaurants\" within the context provided."
+    },
+    {
+        "id": 21,
+        "question": "Are there any restaurants with a drive thru in Dunedin?",
+        "ground_truth_answer": "Ohana Cafe is the highest rated restaurant in Dunedin that has drive thru with a 4.5 star rating and 260 reviews. Dairy Queen Grill & Chill, Jimmy John'S, and multiple Mcdonald'S locations also have a drive thru",
+        "expected_entities": [
+            "Dunedin",
+            "Drive thru",
+            "Ohana Cafe",
+            "Dairy Queen Grill & Chill",
+            "Jimmy John'S",
+            "Mcdonald'S"
+        ],
+        "predicted_answer": "Based on the provided reviews, there is no mention of any restaurants in Dunedin having a drive-thru."
+    },
+    {
+        "id": 22,
+        "question": "Best restaurants with free wifi and are good for kids in Pinellas Park.",
+        "ground_truth_answer": "Da Sesto Italiano Ristorante E Vino (4.5 stars and 523 reviews), Pho Kien Giang (4.5 stars and 407 reviews), and Kao Thai Kitchen (4.5 stars and 149 reviews) are the three highest rated restaurants in Pinellas Park with free wifi and are good for kids.",
+        "expected_entities": [
+            "Pinellas Park",
+            "Free wifi",
+            "Kids",
+            "Pho Kien Giang",
+            "Kao Thai Kitchen",
+            "Da Sesto Italiano Ristorante E Vino"
+        ],
+        "predicted_answer": "Based on the provided reviews, there is no information about which restaurants offer free wifi or are good for kids."
+    },
+    {
+        "id": 23,
+        "question": "What Restaurants in Spring Hill have beer and wine?",
+        "ground_truth_answer": "Weeki Wachee Candy (4.5 stars and 36 reviews) and Thai Hot Spot (4.5 stars and 26 reviews) are the highest rated restaurants in Spring Hill that serve beer and wine",
+        "expected_entities": [
+            "Spring Hill",
+            "Beer and wine",
+            "Weeki Wachee Candy",
+            "Thai Hot Spot"
+        ],
+        "predicted_answer": "Nouvelle Cuisine has beer and wine."
+    },
+    {
+        "id": 24,
+        "question": "Which restaurants in Brandon, allow reservations and have outdoor seating?",
+        "ground_truth_answer": "German Bistro 2 is the highest rated restaurant in Largo with 5 stars and 301 reviews that allows reservations and has outdoor seating. The Haus Coffee Shop and Latin Bowl Restaurant-Largo are also good options with 4.5 star ratings.",
+        "expected_entities": [
+            "Largo",
+            "Reservation",
+            "Outdoor seating",
+            "German Bistro 2"
+        ],
+        "predicted_answer": "Based on the provided reviews, no restaurant is explicitly mentioned as allowing reservations and having outdoor seating.\n\nOne review mentions \"Outdoor seating in the front and back\" but does not mention reservations. None of the other reviews mention either reservations or outdoor seating."
+    },
+    {
+        "id": 25,
+        "question": "Find the most popular Category of restaruants in Seminole city?",
+        "ground_truth_answer": "The most popular category is Food with 29 restaurants with 3.29 average stars and a total reviews of 939",
+        "expected_entities": [
+            "Food",
+            "3.29",
+            "29",
+            "939"
+        ],
+        "predicted_answer": "Based on the provided reviews, the following categories are mentioned once each:\n\n*   Sushi\n*   Teriyaki\n*   Mexican\n\nThe first review mentions \"pasta,\" which could imply an Italian or general American restaurant.\n\nThere is no single \"most popular\" category as each mentioned category appears only once."
+    },
+    {
+        "id": 26,
+        "question": "Can you give me a restaurant that has Mediterranean food and serves crem bru le cheesecake dessert in the city of Treasure Island?",
+        "ground_truth_answer": "The restaurant called The Pearl in Treasure Island serves creme brulee cheesecake dessert.",
+        "expected_entities": [
+            "The Pearl"
+        ],
+        "predicted_answer": "Based on the provided reviews, there is no mention of a restaurant in Treasure Island that serves \"crem bru le cheesecake.\""
+    },
+    {
+        "id": 27,
+        "question": "Which Mexican restaurants in Tampa are open late?",
+        "ground_truth_answer": "Los Tacos Mariachis and Green Lemon are highly rated resturants in Tampa open till 11 PM on most days. Los Tacos Mariachis are open till 11 PM on Tuesday, Friday, Saturday, Sunday. Green Lemon is open till 11 PM adn 10Pm on alternating days",
+        "expected_entities": [
+            "Tampa",
+            "Mexican",
+            "11 PM",
+            "Late"
+        ],
+        "predicted_answer": "One Mexican restaurant in Tampa is open 24/7. The name of this restaurant is not mentioned in the provided reviews."
+    }
+]
